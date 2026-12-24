@@ -2,6 +2,8 @@
 
 Site de location de voitures de Siya Auto : catalogue, réservation en ligne avec facture calculée en direct, suivi de réservation pour les clients, et espace gérant (réservations, planning, remise des clés, retours, paiements, kilométrage, réglages).
 
+Adresse : https://siya-auto.com (adresse provisoire : https://siya-auto.pages.dev). Espace gérant : https://siya-auto.com/#gerant
+
 Il tourne sur **Cloudflare Pages** avec une base de données **Cloudflare D1**. Le code est rangé sur **GitHub** : chaque modification envoyée sur GitHub met le site à jour tout seul en une à deux minutes.
 
 ## Ce que contient le projet

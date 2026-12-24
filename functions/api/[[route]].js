@@ -184,6 +184,8 @@ export async function onRequest({ request, env }) {
   if (m !== 'GET' && request.headers.get('x-siya') !== '1') return json({ error: 'Requête refusée.' }, 403);
   try {
     await ensureDb(env);
+    // Diagnostic sans secret : dit seulement si la base répond et si le mot de passe du gérant est réglé.
+    if (path === 'statut' && m === 'GET') return json({ ok: true, base: true, gerant: !!(env.ADMIN_PASSWORD && env.SESSION_SECRET) });
     if (path === 'site' && m === 'GET') return await site(env);
     if (path === 'reservations' && m === 'POST') return await createPublic(request, env);
     if (path === 'reservation' && m === 'GET') return await lookup(url, env);
