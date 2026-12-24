@@ -5,12 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Siya Auto · Location de voitures à Abidjan</title>
 <meta name="description" content="Siya Auto : location de SUV à Abidjan, avec ou sans chauffeur. Choisissez vos dates, voyez le prix total et réservez en ligne en deux minutes.">
-<meta name="theme-color" content="#132c8f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='9' fill='%23ffc629'/%3E%3Cpath d='M5 21c0-2 1-3 3-3l4-1 4-5c1-1 2-1 3-1h5c2 0 3 1 3 2l2 4 1 1c1 0 1 1 1 2v2H5z' fill='%23132c8f'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0c0c0f">
+<link rel="icon" type="image/png" href="/img/icone.png">
+<link rel="apple-touch-icon" href="/img/icone.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Siya Auto">
+<meta property="og:title" content="Siya Auto · Location de véhicules à Abidjan">
+<meta property="og:description" content="Votre partenaire de confiance en location de véhicules. Choisissez vos dates et réservez en ligne.">
+<meta property="og:url" content="https://siya-auto.com/">
+<meta property="og:image" content="https://siya-auto.com/img/partage.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Nunito:wght@800&display=swap" rel="stylesheet">
 <style id="css">
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--bg2:light-dark(#f2f4fa,#111936);--card:light-dark(#ffffff,#131c3b);--ink:light-dark(#12172b,#eef1fb);--mute:light-dark(#596079,#a7afcc);--line:light-dark(#dde2ee,#28325c);--blue:light-dark(#1d3fc4,#2b4fe0);--deep:light-dark(#132c8f,#0d1640);--sun:#ffc629;--sunk:#1b1500;--ok:light-dark(#11763f,#53d48d);--warn:light-dark(#9a5500,#ffb757);--bad:light-dark(#b3232c,#ff8088);--info:light-dark(#1d3fc4,#8ea6ff)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d10);--bg2:light-dark(#f6f4ef,#17171b);--card:light-dark(#ffffff,#1a1a1f);--ink:light-dark(#141416,#f4f1ea);--mute:light-dark(#62605b,#b0aca3);--line:light-dark(#e3dfd5,#35332e);--blue:light-dark(#17171b,#8a6410);--deep:#0c0c0f;--sun:#eeb021;--sunk:#1b1500;--ok:light-dark(#11763f,#53d48d);--warn:light-dark(#9a5500,#ffb757);--bad:light-dark(#b3232c,#ff8088);--info:light-dark(#1d3fc4,#8ea6ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -49,27 +58,32 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:21}
 .nav{display:flex;align-items:center;gap:14px;min-height:64px;padding-block:8px}
 .logo{display:flex;align-items:center;gap:10px;font:800 24px "Barlow Condensed",sans-serif;text-decoration:none;color:#fff;margin-right:auto}
-.logo svg{flex:none}
+.logo img{flex:none}.logo span{font:800 25px Nunito,Barlow,sans-serif;letter-spacing:-.01em}.logo em{font-style:normal;color:var(--sun)}
 .nav a.l{color:#fff;text-decoration:none;font-weight:600;padding:10px 6px}
 .nav a.l:hover{color:var(--sun)}
 @media(max-width:760px){.nav a.l.hide-m{display:none}}
 /* hero */
-.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:end}
-.hero p.lead{font-size:19px;max-width:34ch;color:#e6ebff}
-.hero h1{color:#fff;max-width:13ch}
-.search{background:var(--card);color:var(--ink);border-radius:18px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;align-items:end;margin:18px 0 32px;box-shadow:0 18px 40px #0003}
+.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 48px;align-items:center;position:relative;z-index:1}
+.hero .slogan{color:var(--sun);font-weight:700;font-size:17px;margin:0 0 10px}
+.hero p.lead{font-size:19px;max-width:36ch;color:#d9d5cb;margin:0}
+.hero h1{color:#fff;max-width:14ch}
+.search{background:var(--card);color:var(--ink);border-radius:18px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;align-items:end}
+.hero .search{padding:20px}
 .search .f{margin:0}
 .search button{grid-column:1/-1}
-.scene{width:100%;height:auto;display:block;align-self:end}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-width:620px;margin:0 auto}}
+.stage{background:#fff;position:relative;border-top:5px solid var(--sun)}
+.stage img{display:block;width:100%;height:clamp(210px,24.1vw,460px);object-fit:cover;object-position:46% 50%}
+.stage p{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:6px;margin:0;font-size:12px;color:#4a4843}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.hero .search .f:nth-of-type(3){grid-column:1/-1}}
 /* catalogue */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
 .chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:18px}
 .car{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.car .pic{background:linear-gradient(180deg,var(--bg2),var(--bg2) 70%,light-dark(#e3e7f2,#0d1430) 70%);padding:10px 10px 0}
+.car .pic{background:linear-gradient(180deg,var(--bg2),var(--bg2) 70%,light-dark(#e9e4d8,#0f0f12) 70%);padding:10px 10px 0}
 .car .pic svg{width:100%;height:auto;display:block}
 .car .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .car h3{margin:0;font-size:24px}
@@ -101,7 +115,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .calg button:hover:not([disabled]){background:var(--bg2)}
 .calg button[disabled]{color:var(--mute);opacity:.5;cursor:default}
 .calg button.busy{background:repeating-linear-gradient(135deg,transparent 0 5px,light-dark(#f3c4c7,#5a2330) 5px 8px);color:var(--bad);opacity:1;text-decoration:line-through}
-.calg button.in{background:light-dark(#dfe6ff,#22306b)}
+.calg button.in{background:light-dark(#fbe9bd,#43340f)}
 .calg button.end{background:var(--blue);color:#fff}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
@@ -122,19 +136,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:18px;counter-reset:s}
 .steps3 div{border-top:4px solid var(--sun);padding-top:12px}
 .steps3 h3{font-size:24px}
-footer{background:var(--deep);color:#dfe5ff}
+footer{background:var(--deep);color:#d9d5cb}
 footer a{color:#fff}
 .foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:20px}
 /* admin */
 .admin{background:var(--bg)}
 .tabs{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;border-bottom:2px solid var(--line);margin-bottom:18px}
 .tabs button{flex:none;min-height:44px;padding:8px 14px;border:0;background:none;cursor:pointer;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--blue)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--sun)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin-bottom:20px}
 .kpi{background:var(--bg2);border-radius:14px;padding:14px 16px}
 .kpi b{display:block;font:800 34px "Barlow Condensed",sans-serif;line-height:1.1}
 .kpi span{font-size:14px;color:var(--mute)}
-.kpi.hot b{color:var(--blue)}
+.kpi.hot b{color:light-dark(#8a5d00,#eeb021)}
 .tw{overflow-x:auto}
 table.t{width:100%;border-collapse:collapse;font-size:15px}
 table.t th{text-align:left;font-size:13px;color:var(--mute);font-weight:700;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
@@ -177,7 +191,7 @@ body[data-view=admin] main>section:not(#gerant),body[data-view=admin] #contact{d
 <body>
 <div id="root">
 <header><div class="band wrap nav" style="padding-block:8px">
-<a class="logo" href="#top" id="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#ffc629"/><path d="M5 21c0-2 1-3 3-3l4-1 4-5c1-1 2-1 3-1h5c2 0 3 1 3 2l2 4 1 1c1 0 1 1 1 2v2H5z" fill="#132c8f"/><circle cx="11" cy="23" r="3" fill="#132c8f" stroke="#ffc629" stroke-width="1.5"/><circle cx="24" cy="23" r="3" fill="#132c8f" stroke="#ffc629" stroke-width="1.5"/></svg><span id="brand">Siya Auto</span></a>
+<a class="logo" href="#top" id="logo"><img src="/img/logo.png" width="44" height="44" alt=""><span id="brand">Siya<em>Auto</em></span></a>
 <a class="l hide-m" href="#voitures">Voitures</a>
 <a class="l hide-m" href="#suivi">Ma réservation</a>
 <a class="l hide-m" href="#comment">Comment ça marche</a>
@@ -186,46 +200,22 @@ body[data-view=admin] main>section:not(#gerant),body[data-view=admin] #contact{d
 <a class="btn sun sm" href="#reserver">Réserver</a>
 </div></header>
 <main id="top">
-<section class="band hero" style="padding-bottom:0">
+<section class="band hero">
 <div class="wrap">
-<div style="padding-bottom:8px">
+<div>
+<p class="slogan">Votre partenaire de confiance en location de véhicules</p>
 <h1>La bonne voiture, pour les jours qu'il vous faut</h1>
 <p class="lead">Choisissez vos dates, voyez tout de suite le prix total, et réservez en deux minutes.</p>
+</div>
 <form class="search" id="searchForm">
 <div class="f"><label for="sStart">Du</label><input type="date" id="sStart" required></div>
 <div class="f"><label for="sEnd">Au (inclus)</label><input type="date" id="sEnd" required></div>
 <div class="f"><label for="sCat">Type</label><select id="sCat"><option value="">Tous les types</option></select></div>
-<button class="btn blue" type="submit">Voir les voitures libres</button>
+<button class="btn sun" type="submit">Voir les voitures libres</button>
 </form>
 </div>
-<svg class="scene" viewBox="0 0 640 360" role="img" aria-label="Une voiture blanche sur une route au soleil, entre deux palmiers">
-<circle cx="470" cy="118" r="104" fill="#fff" opacity=".08"/>
-<circle cx="470" cy="118" r="68" fill="#ffc629"/>
-<path d="M0 232C80 192 160 202 240 216c90 16 160-26 240-20 80 6 130 24 160 18v146H0z" fill="#3b5bd8"/>
-<path d="M0 262c120-14 260-12 380-6 90 4 180-4 260-10v114H0z" fill="#16309c"/>
-<g fill="#0e2272"><path d="M96 286c4-40 2-80-10-120l8-2c13 40 15 82 11 122z"/><path d="M90 166c-24-10-50-4-66 12 22-6 44-6 64-2zM92 166c8-24 30-38 54-38-18 10-32 24-46 42zM90 168c-20 4-36 20-42 42 14-16 28-26 44-32zM94 166c26-4 48 8 60 28-20-12-40-16-58-18zM92 166c-6-22-24-36-46-40 16 12 28 26 38 44z"/><path d="M566 290c-3-30-1-62 9-94l-8-2c-11 33-13 66-10 96z"/><path d="M571 196c20-9 42-4 56 10-19-5-37-5-54-1zM569 196c-7-20-25-32-45-32 15 8 27 20 38 35zM571 198c17 3 30 17 35 35-12-13-23-22-37-27zM567 196c-22-3-40 7-50 24 17-10 33-14 48-15z"/></g>
-<rect y="284" width="640" height="76" fill="#22273a"/>
-<rect y="284" width="640" height="4" fill="#3a4159"/>
-<g fill="#ffc629"><rect x="10" y="322" width="48" height="6" rx="2"/><rect x="110" y="322" width="48" height="6" rx="2"/><rect x="210" y="322" width="48" height="6" rx="2"/><rect x="310" y="322" width="48" height="6" rx="2"/><rect x="410" y="322" width="48" height="6" rx="2"/><rect x="510" y="322" width="48" height="6" rx="2"/><rect x="610" y="322" width="48" height="6" rx="2"/></g>
-<g transform="translate(168 196) scale(1.13)">
-<ellipse cx="154" cy="104" rx="150" ry="9" fill="#05070f" opacity=".45"/>
-<path d="M10 78c0-12 6-18 18-20l42-4 34-32c6-6 14-8 24-8h86c12 0 20 4 26 12l24 28 20 4c10 2 14 10 14 20v14c0 6-4 8-10 8H16c-4 0-6-4-6-8z" fill="#f4f6fb"/>
-<path d="M10 80h288v12c0 6-4 8-10 8H16c-4 0-6-4-6-8z" fill="#c9d0e2"/>
-<path d="M104 22c6-6 14-8 24-8h86c12 0 20 4 26 12" fill="none" stroke="#fff" stroke-width="3"/>
-<rect x="120" y="7" width="94" height="5" rx="2.5" fill="#2a3150"/>
-<path d="M111 28c4-5 9-7 17-7h44v33H84z" fill="#1a2350"/><path d="M180 21h32c8 0 14 3 18 9l18 24h-68z" fill="#1a2350"/>
-<path d="M118 26l-16 22h10l16-22z" fill="#3e4c8e"/><path d="M190 24l-10 14h8l10-14z" fill="#3e4c8e"/>
-<path d="M176 56v38M28 66h270" stroke="#b3bbd2" stroke-width="2" fill="none"/>
-<rect x="150" y="62" width="14" height="4" rx="2" fill="#8d96b0"/><rect x="200" y="62" width="14" height="4" rx="2" fill="#8d96b0"/>
-<path d="M284 64l12 2v7h-10z" fill="#ffc629"/><rect x="11" y="63" width="8" height="11" rx="2" fill="#e0433a"/>
-<circle cx="74" cy="100" r="28" fill="#1a1e30"/><circle cx="236" cy="100" r="28" fill="#1a1e30"/>
-<circle cx="74" cy="100" r="22" fill="#10131f"/><circle cx="236" cy="100" r="22" fill="#10131f"/>
-<circle cx="74" cy="100" r="10" fill="#c9cfdd"/><circle cx="236" cy="100" r="10" fill="#c9cfdd"/>
-<circle cx="77" cy="97" r="3" fill="#fff"/><circle cx="239" cy="97" r="3" fill="#fff"/>
-</g>
-</svg>
-</div>
 </section>
+<div class="stage"><img src="/img/voitures.jpg" width="1536" height="370" alt="Trois SUV blancs de Siya Auto : Hyundai Santa Fe, Hyundai Palisade et Kia Sportage"><p>Photo non contractuelle</p></div>
 
 <section class="band" id="voitures">
 <div class="wrap">
@@ -492,7 +482,7 @@ async function submitBooking(){
   $('#inv').scrollIntoView({block:'nearest'});
 }
 function renderFoot(){
-  const A=cfg().agence;$('#brand').textContent=A.nom;
+  const A=cfg().agence;{const w=esc(A.nom).split(' ');$('#brand').innerHTML=w.length>1?w.slice(0,-1).join(' ')+'<em>'+w.at(-1)+'</em>':w[0]}
   $('#foot').innerHTML=`<div><h3 style="color:#fff;font-size:28px">${esc(A.nom)}</h3><p>${esc(A.horaires||'')}</p></div><div><b>Nous trouver</b><p>${esc(A.adresse||'Adresse à compléter')}</p></div><div><b>Nous joindre</b><p>${A.tel?'Téléphone : '+esc(A.tel)+'<br>':''}${A.whatsapp?'WhatsApp : '+esc(A.whatsapp)+'<br>':''}${A.email?'E-mail : '+esc(A.email):''}${!A.tel&&!A.whatsapp&&!A.email?'Coordonnées à compléter':''}</p><p class="small"><a href="#gerant">Espace gérant</a></p></div>`;
   $('#conds').innerHTML=(cfg().conditions||[]).map(c=>`<li>${esc(c)}</li>`).join('');
 }
