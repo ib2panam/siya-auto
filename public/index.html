@@ -185,7 +185,71 @@ dialog::backdrop{background:#0a0f2299}
 body[data-view=admin] #gerant{display:block}
 body[data-view=admin] main>section:not(#gerant),body[data-view=admin] #contact{display:none}
 .legend i.st-attente,.legend i.st-confirmee,.legend i.st-encours,.legend i.st-terminee,.legend i.st-bloc{display:inline-block}
+/* ---------- animations et finitions ---------- */
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes roll{to{transform:rotate(360deg)}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translateX(-1.5%)}}
+@keyframes glowmove{0%,100%{transform:translate(-8%,-6%)}50%{transform:translate(8%,6%)}}
+@keyframes shine{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(260%) skewX(-20deg)}}
+@keyframes sweep{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes pulse{from{transform:scale(1);opacity:.5}to{transform:scale(1.6);opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes drive{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+header{transition:box-shadow .3s ease}
+header.sh{box-shadow:0 12px 30px -12px rgba(0,0,0,.65)}
+.logo img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.logo:hover img{transform:rotateY(360deg)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:70vmax;height:70vmax;right:-22vmax;top:-32vmax;background:radial-gradient(closest-side,rgba(238,176,33,.24),rgba(238,176,33,0));animation:glowmove 18s ease-in-out infinite}
+.hero::after{width:52vmax;height:52vmax;left:-26vmax;bottom:-36vmax;background:radial-gradient(closest-side,rgba(238,176,33,.13),rgba(238,176,33,0));animation:glowmove 26s ease-in-out infinite reverse}
+.hero .slogan,.hero h1,.hero .lead,.hero .chips,.hero .search{animation:up .8s cubic-bezier(.2,.7,.2,1) backwards}
+.hero h1{animation-delay:.08s}.hero .lead{animation-delay:.16s}.hero .chips{animation-delay:.24s}.hero .search{animation-delay:.32s}
+.hero .search{box-shadow:0 26px 60px -22px rgba(238,176,33,.45),0 0 0 1px rgba(238,176,33,.3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(238,176,33,.35);color:#f4f1ea;font-weight:600;font-size:14px}
+.chips svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--sun);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.stage{overflow:hidden;border-top:0}
+.stage::before{content:"";position:absolute;inset:0 0 auto;height:5px;z-index:2;background:linear-gradient(90deg,var(--sun) 0%,var(--sun) 35%,#fff4c9 50%,var(--sun) 65%,var(--sun) 100%) 0 0/200% 100%;animation:sweep 5s linear infinite}
+.stage img{animation:kb 22s ease-in-out infinite alternate;transform-origin:50% 60%}
+.stage p{z-index:2}
+.feats{background:var(--deep);color:#f4f1ea;position:relative;overflow:hidden}
+.feats h2{color:#fff}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px;margin-top:20px}
+.feat{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(238,176,33,.22);border-radius:18px;padding:22px;transition:transform .3s ease,border-color .3s ease}
+.feat:hover{transform:translateY(-4px);border-color:rgba(238,176,33,.65)}
+.feat .ic{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#f8cc52,#c98a0c);display:grid;place-items:center;margin-bottom:14px;transition:transform .35s ease}
+.feat:hover .ic{transform:rotate(-8deg) scale(1.06)}
+.feat .ic svg{width:28px;height:28px;fill:none;stroke:#141416;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font-size:22px;color:#fff;margin-bottom:6px}
+.feat p{color:#cfcabf;margin:0}
+h2[data-rv]::after{content:"";display:block;width:56px;height:4px;border-radius:2px;background:var(--sun);margin-top:12px;transform:scaleX(1);transform-origin:left;transition:transform .8s .25s cubic-bezier(.2,.7,.2,1)}
+h2.reveal:not(.in)::after{transform:scaleX(0)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.grid .car{animation:up .6s cubic-bezier(.2,.7,.2,1) backwards;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.grid .car:nth-child(2){animation-delay:.07s}.grid .car:nth-child(3){animation-delay:.14s}.grid .car:nth-child(4){animation-delay:.21s}.grid .car:nth-child(5){animation-delay:.28s}.grid .car:nth-child(6){animation-delay:.35s}
+.car:hover{transform:translateY(-6px);border-color:var(--sun);box-shadow:0 24px 44px -22px rgba(20,20,22,.45)}
+.car .pic svg{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.car:hover .pic svg{transform:translateX(12px)}
+.wh{transform-box:fill-box;transform-origin:center}
+.car:hover .wh,.carpick .wh{animation:roll 1s linear infinite}
+.carpick svg{animation:drive .7s cubic-bezier(.2,.7,.2,1) backwards}
+.btn{position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .25s ease}
+.btn:hover:not([disabled]){transform:translateY(-1px)}
+.btn.sun{box-shadow:0 10px 24px -12px rgba(238,176,33,.9)}
+.btn.sun::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-120%) skewX(-20deg);pointer-events:none}
+.btn.sun:hover:not([disabled])::after{animation:shine .8s ease}
+.notice.good{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
+dialog[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;display:inline-flex;align-items:center;gap:8px;padding:12px 18px 12px 14px;border-radius:999px;background:#1f9d55;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 14px 30px -10px rgba(0,0,0,.55);isolation:isolate}
+.fab::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#1f9d55;animation:pulse 2.4s ease-out infinite;z-index:-1}
+.fab svg{width:22px;height:22px;flex:none;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fab:hover{transform:translateY(-2px)}
+body[data-view=admin] .fab{display:none}
+@media(max-width:600px){.fab span{display:none}.fab{padding:14px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -206,6 +270,7 @@ body[data-view=admin] main>section:not(#gerant),body[data-view=admin] #contact{d
 <p class="slogan">Votre partenaire de confiance en location de véhicules</p>
 <h1>La bonne voiture, pour les jours qu'il vous faut</h1>
 <p class="lead">Choisissez vos dates, voyez tout de suite le prix total, et réservez en deux minutes.</p>
+<div class="chips"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Réservation en 2 minutes</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Facture immédiate</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Livraison dans Abidjan</span></div>
 </div>
 <form class="search" id="searchForm">
 <div class="f"><label for="sStart">Du</label><input type="date" id="sStart" required></div>
@@ -217,9 +282,21 @@ body[data-view=admin] main>section:not(#gerant),body[data-view=admin] #contact{d
 </section>
 <div class="stage"><img src="/img/voitures.jpg" width="1536" height="370" alt="Trois SUV blancs de Siya Auto : Hyundai Santa Fe, Hyundai Palisade et Kia Sportage"><p>Photo non contractuelle</p></div>
 
+<section class="band feats" id="atouts">
+<div class="wrap">
+<h2 data-rv>Pourquoi louer chez Siya Auto</h2>
+<div class="fgrid">
+<div class="feat" data-rv><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2-5c.4-1 1.2-1.5 2.2-1.5h9.6c1 0 1.8.5 2.2 1.5l2 5v4h-2.5M3 13v4h2.5M3 13h18M9 17h6"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg></div><h3>Des voitures récentes</h3><p id="featCars">Des SUV récents, prêts à partir.</p></div>
+<div class="feat" data-rv><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3>Le prix exact, tout de suite</h3><p>Votre facture se calcule pendant que vous choisissez. Aucune surprise à l'agence.</p></div>
+<div class="feat" data-rv><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3.5 10.5h6M14.5 10.5h6M12 14.5V21"/></svg></div><h3>Avec ou sans chauffeur</h3><p>Prenez le volant ou laissez conduire un chauffeur, même pour sortir d'Abidjan.</p></div>
+<div class="feat" data-rv><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>Livrée chez vous</h3><p>On vous amène la voiture et on vient la récupérer, dans Abidjan.</p></div>
+</div>
+</div>
+</section>
+
 <section class="band" id="voitures">
 <div class="wrap">
-<h2>Nos voitures</h2>
+<h2 data-rv>Nos voitures</h2>
 <p class="muted" id="catLead">Prix par jour. Indiquez vos dates en haut de page pour voir ce qui est libre.</p>
 <p class="small muted" id="catSample" hidden>Catalogue d'exemple : le gérant le remplace par ses voitures et ses prix.</p>
 <div class="filters" id="filters" role="group" aria-label="Filtrer par type"></div>
@@ -229,7 +306,7 @@ body[data-view=admin] main>section:not(#gerant),body[data-view=admin] #contact{d
 
 <section class="band book" id="reserver">
 <div class="wrap">
-<h2>Réserver</h2>
+<h2 data-rv>Réserver</h2>
 <p class="muted">Votre facture se calcule à chaque choix. Votre réservation est enregistrée tout de suite, et l'agence vous appelle pour la confirmer.</p>
 <div class="bookgrid">
 <div class="panel">
@@ -266,7 +343,7 @@ body[data-view=admin] main>section:not(#gerant),body[data-view=admin] #contact{d
 
 <section class="band" id="suivi">
 <div class="wrap">
-<h2>Ma réservation</h2>
+<h2 data-rv>Ma réservation</h2>
 <p class="muted">Entrez votre référence et votre numéro de téléphone pour revoir votre facture et savoir où en est votre réservation.</p>
 <form class="search" id="suiviForm" style="margin:0 0 18px;box-shadow:none;border:1.5px solid var(--line);max-width:760px">
 <div class="f"><label for="qRef">Référence</label><input id="qRef" placeholder="R-XXXXX" autocapitalize="characters" required></div>
@@ -279,11 +356,11 @@ body[data-view=admin] main>section:not(#gerant),body[data-view=admin] #contact{d
 
 <section class="band book" id="comment">
 <div class="wrap">
-<h2>Comment ça marche</h2>
+<h2 data-rv>Comment ça marche</h2>
 <div class="steps3">
-<div><h3>1. Vos dates, votre voiture</h3><p>Le calendrier montre les jours libres. Le prix total s'affiche tout de suite, options comprises.</p></div>
-<div><h3>2. L'agence confirme</h3><p>Votre réservation est enregistrée avec sa facture. L'agence vous appelle pour la confirmer.</p></div>
-<div><h3>3. Vous prenez la route</h3><p>Le jour venu, vous récupérez les clés avec votre permis et votre pièce d'identité.</p></div>
+<div data-rv><h3>1. Vos dates, votre voiture</h3><p>Le calendrier montre les jours libres. Le prix total s'affiche tout de suite, options comprises.</p></div>
+<div data-rv><h3>2. L'agence confirme</h3><p>Votre réservation est enregistrée avec sa facture. L'agence vous appelle pour la confirmer.</p></div>
+<div data-rv><h3>3. Vous prenez la route</h3><p>Le jour venu, vous récupérez les clés avec votre permis et votre pièce d'identité.</p></div>
 </div>
 <h3 style="margin-top:28px">Conditions de location</h3>
 <ul id="conds"></ul>
@@ -297,6 +374,7 @@ body[data-view=admin] main>section:not(#gerant),body[data-view=admin] #contact{d
 <footer class="band" id="contact">
 <div class="wrap foot" id="foot"></div>
 </footer>
+<a class="fab" id="waFab" hidden target="_blank" rel="noopener" aria-label="Écrire à Siya Auto sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10.5c.3 1.6 2.2 3.6 4.5 4.3l1.2-1.1 1.8.9"/></svg><span>WhatsApp</span></a>
 <dialog id="dlg"><div id="dlgIn"></div></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 </div>
@@ -345,7 +423,7 @@ const dayBusy=(car,day,ignore)=>busy().some(r=>r.v===car&&(!ignore||r.id!==ignor
 const SH={
 citadine:{b:"M20 82C20 70 26 64 38 62L66 58 98 28C104 22 112 20 122 20H196C206 20 212 26 216 34L232 60 262 64C272 66 278 72 278 82V94C278 99 274 102 268 102H28C23 102 20 99 20 94Z",w:["M104 32C108 27 113 25 121 25H156V58H76Z","M164 25H194C201 25 206 29 209 35L222 58H164Z"],wh:[80,220],fx:266,tx:22},
 berline:{b:"M8 82C8 72 14 66 26 64L74 60 110 32C118 26 126 24 136 24H196C206 24 214 28 222 34L252 60 282 64C292 66 296 74 296 84V94C296 99 292 102 286 102H16C11 102 8 99 8 94Z",w:["M116 36C121 31 127 29 135 29H170V60H86Z","M178 29H196C204 29 210 32 216 37L238 60H178Z"],wh:[72,234]},
-suv:{b:"M10 80C10 68 16 62 28 60L70 56 104 24C110 18 118 16 128 16H214C226 16 234 20 240 28L264 56 284 60C294 62 298 70 298 80V94C298 99 294 102 288 102H16C12 102 10 98 10 94Z",w:["M111 30C115 25 120 23 128 23H172V56H84Z","M180 23H212C220 23 226 26 230 32L248 56H180Z"],wh:[74,236],x:'<rect x="120" y="9" width="94" height="5" rx="2.5" fill="#2a3150"/>'},
+suv:{b:"M16 98V46C16 31 23 22 36 20H196C206 20 213 24 218 30L242 56L280 61C292 63 298 70 298 80V93C298 96 296 98 293 98Z",w:["M32 31C32 28 34 26 37 26H116V54H32Z","M124 26H192C198 26 203 28 207 33L224 54H124Z"],wh:[78,238],tx:14,x:'<rect x="52" y="13" width="132" height="5" rx="2.5" fill="#2a3150"/><rect x="62" y="16" width="4" height="5" fill="#2a3150"/><rect x="170" y="16" width="4" height="5" fill="#2a3150"/>'},
 '4x4':{b:"M14 78C14 66 18 60 28 58L54 56 72 16C75 10 80 8 88 8H222C230 8 236 12 240 18L262 54 286 58C294 60 298 66 298 76V94C298 99 294 102 288 102H22C17 102 14 99 14 94Z",w:["M82 15H142V52H66Z","M150 15H220C226 15 230 18 233 23L249 52H150Z"],wh:[78,234],x:'<circle cx="14" cy="72" r="15" fill="#1a1e30"/><circle cx="14" cy="72" r="7" fill="#596079"/>'},
 minibus:{b:"M10 94V26C10 14 18 8 30 8H236C248 8 256 14 262 24L290 66C296 72 298 78 298 86V94C298 99 294 102 288 102H18C13 102 10 99 10 94Z",w:["M24 18H76V52H24Z","M84 18H136V52H84Z","M144 18H196V52H144Z","M204 18H238C244 18 248 21 251 26L267 52H204Z"],wh:[66,238]},
 pickup:{b:"M10 94V62C10 58 13 56 17 56H150V22C150 16 155 12 162 12H222C230 12 236 16 240 22L262 54 286 58C294 60 298 66 298 76V94C298 99 294 102 288 102H18C13 102 10 99 10 94Z",w:["M160 20H218C224 20 228 23 231 28L248 52H160Z"],wh:[72,236],y:'<path d="M16 66H146" stroke="#0005" stroke-width="2"/>'}
@@ -354,7 +432,7 @@ function shade(h,p){const n=parseInt(h.slice(1),16),t=p<0?0:255,a=Math.abs(p);co
 let gid=0;
 function carSVG(type,col){
   const s=SH[type]||SH.berline,c=color(col),id='cg'+(++gid),lo=shade(c,-.3);
-  const wheels=s.wh.map(x=>`<circle cx="${x}" cy="102" r="25" fill="#1a1e30"/><circle cx="${x}" cy="102" r="19" fill="#10131f"/><circle cx="${x}" cy="102" r="9" fill="#c9cfdd"/><circle cx="${x+3}" cy="99" r="2.5" fill="#fff"/>`).join('');
+  const wheels=s.wh.map(x=>`<circle cx="${x}" cy="102" r="25" fill="#1a1e30"/><g class="wh"><circle cx="${x}" cy="102" r="19" fill="#10131f"/><circle cx="${x}" cy="102" r="11" fill="#c9cfdd"/><path d="M${x} 91v22M${x-11} 102h22M${x-7.8} 94.2l15.6 15.6M${x-7.8} 109.8l15.6-15.6" stroke="#7d869f" stroke-width="2.4"/><circle cx="${x}" cy="102" r="3.5" fill="#5b6277"/></g>`).join('');
   return `<svg viewBox="0 0 310 132" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(c,.35)}"/><stop offset=".5" stop-color="${c}"/><stop offset=".72" stop-color="${c}"/><stop offset=".72" stop-color="${lo}"/><stop offset="1" stop-color="${lo}"/></linearGradient></defs><ellipse cx="154" cy="125" rx="142" ry="7" fill="#05070f" opacity=".22"/>${s.x||''}<path d="${s.b}" fill="url(#${id})" stroke="${lo}" stroke-width="1.5"/>${s.y||''}${s.w.map(w=>`<path d="${w}" fill="#1a2350"/>`).join('')}<rect x="${s.fx||284}" y="66" width="12" height="7" rx="2" fill="#ffd75a"/><rect x="${s.tx||12}" y="64" width="6" height="10" rx="2" fill="#e0433a"/>${wheels}</svg>`;
 }
 
@@ -485,13 +563,19 @@ function renderFoot(){
   const A=cfg().agence;{const w=esc(A.nom).split(' ');$('#brand').innerHTML=w.length>1?w.slice(0,-1).join(' ')+'<em>'+w.at(-1)+'</em>':w[0]}
   $('#foot').innerHTML=`<div><h3 style="color:#fff;font-size:28px">${esc(A.nom)}</h3><p>${esc(A.horaires||'')}</p></div><div><b>Nous trouver</b><p>${esc(A.adresse||'Adresse à compléter')}</p></div><div><b>Nous joindre</b><p>${A.tel?'Téléphone : '+esc(A.tel)+'<br>':''}${A.whatsapp?'WhatsApp : '+esc(A.whatsapp)+'<br>':''}${A.email?'E-mail : '+esc(A.email):''}${!A.tel&&!A.whatsapp&&!A.email?'Coordonnées à compléter':''}</p><p class="small"><a href="#gerant">Espace gérant</a></p></div>`;
   $('#conds').innerHTML=(cfg().conditions||[]).map(c=>`<li>${esc(c)}</li>`).join('');
+  const wa=digits(A.whatsapp),fab=$('#waFab');fab.hidden=!wa;if(wa) fab.href='https://wa.me/'+wa+'?text='+encodeURIComponent('Bonjour '+A.nom+', ');
+}
+function renderFeats(){
+  const el=$('#featCars'),vs=cars();if(!el||!vs.length) return;
+  const ys=vs.map(v=>+((/\b(20\d\d)\b/.exec(v.nom)||[])[1]||0)).filter(Boolean),a=Math.min(...ys),b=Math.max(...ys);
+  el.textContent=(ys.length?(a===b?`Des modèles ${a}`:`Des modèles de ${a} à ${b}`):'Des voitures récentes')+(vs.every(v=>v.clim)?', tous climatisés.':'.');
 }
 function syncInputs(){
   $('#bStart').value=B.debut;$('#bEnd').value=B.fin;$('#bHour').value=B.heure;
   $('#bName').value=B.nom;$('#bPhone').value=B.tel;$('#bPlace').value=B.lieu;$('#bNote').value=B.note;
 }
 function onDates(){saveDraft();$('#bStart').value=B.debut;$('#bEnd').value=B.fin;renderCal();renderDateMsg();renderInv()}
-function renderPublic(){renderFilters();renderGrid();renderCarSel();renderCal();renderDateMsg();renderOpts();renderInv();renderFoot()}
+function renderPublic(){renderFilters();renderGrid();renderCarSel();renderCal();renderDateMsg();renderOpts();renderInv();renderFoot();renderFeats()}
 
 $('#bHour').innerHTML=Array.from({length:14},(_,i)=>pad(i+7)+':00').map(h=>`<option>${h}</option>`).join('');
 ['#sStart','#sEnd','#bStart','#bEnd'].forEach(s=>$(s).min=today());
@@ -825,7 +909,7 @@ async function api(path,opt={}){
   if(!r.ok){const err=new Error((d&&d.error)||'Connexion impossible. Vérifiez internet et réessayez.');err.status=r.status;throw err}
   return d;
 }
-function refreshAll(){renderFilters();renderGrid();renderCarSel();renderCal();renderDateMsg();renderOpts();renderInv();renderFoot();refreshAdmin()}
+function refreshAll(){renderFilters();renderGrid();renderCarSel();renderCal();renderDateMsg();renderOpts();renderInv();renderFoot();renderFeats();refreshAdmin()}
 async function loadSite(quiet){
   try{const d=await api('site');SITE=d.config;OCC=d.occupe||[];refreshAll()}
   catch(e){if(!quiet) $('#grid').innerHTML=`<p class="notice err">${esc(e.message)}</p>`}
@@ -860,6 +944,11 @@ async function openAdmin(){
 }
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.body,{childList:true,subtree:true});
 if(LAST){$('#qRef').value=LAST.ref||'';$('#qTel').value=LAST.tel||''}
+// Apparition douce des blocs au défilement, et ombre de l'en-tête
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IO=!RM&&'IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es) if(e.isIntersecting){e.target.classList.add('in');IO.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'}):null;
+if(IO) document.querySelectorAll('[data-rv]').forEach(el=>{el.classList.add('reveal');if(el.matches('.feat,.steps3>div')) el.style.transitionDelay=([...el.parentNode.children].indexOf(el)%4)*90+'ms';IO.observe(el)});
+{const hd=$('header');addEventListener('scroll',()=>hd.classList.toggle('sh',scrollY>8),{passive:true})}
 loadSite();
 if(location.hash==='#gerant') openAdmin();
 }</script>
