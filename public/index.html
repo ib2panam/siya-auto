@@ -248,6 +248,36 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
 .fab:hover{transform:translateY(-2px)}
 body[data-view=admin] .fab{display:none}
 @media(max-width:600px){.fab span{display:none}.fab{padding:14px}}
+/* ---------- photos réelles et galerie ---------- */
+.car .pic:not(.ph){aspect-ratio:3/2;display:flex;align-items:center}
+.car .pic.ph{display:block;width:100%;padding:0;border:0;background:#111;cursor:zoom-in;position:relative;overflow:hidden}
+.car .pic.ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.car:hover .pic.ph img{transform:scale(1.05)}
+.car .nb{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(12,12,15,.74);color:#fff;font-size:13px;font-weight:700}
+.car .nb svg{width:15px;height:15px;fill:none;stroke:var(--sun);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.carpick img{width:140px;flex:none;border-radius:12px;animation:drive .7s cubic-bezier(.2,.7,.2,1) backwards}
+.fl img{width:120px;flex:none;border-radius:10px}
+dialog.gal{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#0b0b0d;color:#fff;overflow:hidden}
+dialog.gal[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;animation:none}
+dialog.gal::backdrop{background:#000}
+.galh{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.galh b{font-size:20px}
+.galh span{color:#bdb7aa;font-size:14px;margin-right:auto}
+.galh .x{background:rgba(255,255,255,.12);color:#fff;flex:none}
+.galtrack{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.galtrack::-webkit-scrollbar{display:none}
+.galtrack figure{flex:0 0 100%;min-width:0;margin:0;padding:0 8px;display:grid;place-items:center;scroll-snap-align:center}
+.galtrack img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
+.galnav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:30px;line-height:1;cursor:pointer;z-index:2}
+.galnav:hover{background:rgba(238,176,33,.85);color:#141416}
+.galnav.prev{left:max(12px,env(safe-area-inset-left,0px))}
+.galnav.next{right:max(12px,env(safe-area-inset-right,0px))}
+@media(max-width:600px){.galnav{display:none}.galh{flex-wrap:wrap;row-gap:2px}.galh b{font-size:18px;flex:1 1 0}.galh span{order:3;flex-basis:100%}}
+.galthumbs{display:flex;gap:8px;overflow-x:auto;padding:10px max(16px,env(safe-area-inset-left,0px));scrollbar-width:thin}
+.galthumbs button{flex:none;width:84px;height:56px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;opacity:.55;background:none;cursor:pointer;transition:opacity .2s}
+.galthumbs button[aria-current=true]{border-color:var(--sun);opacity:1}
+.galthumbs img{display:block;width:100%;height:100%;object-fit:cover}
+.galf{display:flex;justify-content:center;padding:4px 16px calc(14px + env(safe-area-inset-bottom,0px))}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1!important;transform:none!important}}
 </style>
@@ -375,6 +405,14 @@ body[data-view=admin] .fab{display:none}
 <div class="wrap foot" id="foot"></div>
 </footer>
 <a class="fab" id="waFab" hidden target="_blank" rel="noopener" aria-label="Écrire à Siya Auto sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10.5c.3 1.6 2.2 3.6 4.5 4.3l1.2-1.1 1.8.9"/></svg><span>WhatsApp</span></a>
+<dialog id="gal" class="gal" aria-label="Photos de la voiture">
+<div class="galh"><b id="galT"></b><span id="galN"></span><button class="x" type="button" data-gclose aria-label="Fermer">×</button></div>
+<div class="galtrack" id="galTrack"></div>
+<button class="galnav prev" type="button" data-gnav="-1" aria-label="Photo précédente">‹</button>
+<button class="galnav next" type="button" data-gnav="1" aria-label="Photo suivante">›</button>
+<div class="galthumbs" id="galThumbs"></div>
+<div class="galf"><button class="btn sun" type="button" id="galBook">Réserver cette voiture</button></div>
+</dialog>
 <dialog id="dlg"><div id="dlgIn"></div></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 </div>
@@ -403,6 +441,17 @@ const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newRef=()=>'R-'+Array.from({length:5},()=>AL[Math.floor(Math.random()*AL.length)]).join('');
 const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)};
 
+// Photos réelles : /img/voitures/<id>/carte.jpg pour le catalogue, 01.jpg, 02.jpg… pour la galerie
+const PHOTOS={
+  v5:{n:12,legendes:['Trois quarts avant','Trois quarts avant, côté gauche','Avant, portières ouvertes','Face avant','Arrière, portières ouvertes','Phare avant','Tableau de bord','Poste de conduite','Vue depuis la banquette','Banquette arrière','Places arrière','Coffre']}
+};
+const photoSrc=(id,k)=>'/img/voitures/'+encodeURIComponent(id)+'/'+(k?String(k).padStart(2,'0'):'carte')+'.jpg';
+function carPic(v){
+  const p=PHOTOS[v.id];
+  if(!p) return `<div class="pic">${carSVG(v.type,v.couleur)}</div>`;
+  return `<button class="pic ph" type="button" data-gal="${esc(v.id)}" aria-label="Voir les ${p.n} photos de ${esc(v.nom)}"><img src="${photoSrc(v.id)}" width="960" height="640" alt="${esc(v.nom)}" loading="lazy" decoding="async"><span class="nb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="13.5" rx="3"/><circle cx="12" cy="13.2" r="3.4"/><path d="M8.5 6.5 10 4.5h4l1.5 2"/></svg>${p.n} photos</span></button>`;
+}
+const carThumb=v=>PHOTOS[v.id]?`<img src="${photoSrc(v.id)}" width="960" height="640" alt="">`:carSVG(v.type,v.couleur);
 const TYPES={citadine:'Citadine',berline:'Berline',suv:'SUV','4x4':'4x4',minibus:'Minibus',pickup:'Pick-up'};
 const ST={attente:['À confirmer','warn'],confirmee:['Confirmée','info'],encours:['Chez le client','ok'],terminee:['Terminée',''],annulee:['Annulée','bad'],bloc:['Indisponible','']};
 const statusTag=s=>`<span class="tag ${(ST[s]||['',''])[1]}">${esc((ST[s]||[s])[0])}</span>`;
@@ -490,7 +539,7 @@ function renderGrid(){
   $('#catSample').hidden=!cfg().exemple;
   $('#grid').innerHTML=list.map(v=>{
     const free=!dated||isFree(v.id,F.debut,F.fin),tot=dated&&free?calc({car:v.id,debut:F.debut,fin:F.fin}).total:0;
-    return `<article class="car${free?'':' off'}"><div class="pic">${carSVG(v.type,v.couleur)}</div><div class="bd">
+    return `<article class="car${free?'':' off'}">${carPic(v)}<div class="bd">
 <div class="specs"><span>${esc(TYPES[v.type]||v.type)}</span>${dated?(free?'<span class="tag ok">Libre sur vos dates</span>':'<span class="tag bad">Déjà prise sur ces dates</span>'):''}</div>
 <h3>${esc(v.nom)}</h3>
 <div class="specs"><span>${esc(v.places)} places</span>${v.boite?`<span>${esc(v.boite)}</span>`:''}${v.carbu?`<span>${esc(v.carbu)}</span>`:''}${v.clim?'<span>Climatisée</span>':''}</div>
@@ -502,7 +551,7 @@ function renderCarSel(){
   $('#bCar').innerHTML='<option value="">Choisissez une voiture</option>'+cars().map(v=>`<option value="${esc(v.id)}">${esc(v.nom)} · ${+v.prix>0?esc(money(v.prix))+' / jour':'prix sur demande'}</option>`).join('');
   $('#bCar').value=B.car;
   const v=carById(B.car);
-  $('#bCarCard').innerHTML=v?`${carSVG(v.type,v.couleur)}<div class="small"><b>${esc(TYPES[v.type]||'')}</b> · ${esc(v.places)} places${v.boite?' · '+esc(v.boite):''}${v.carbu?' · '+esc(v.carbu):''}${v.clim?' · Climatisée':''}${+v.caution>0?'<br>Caution : '+esc(money(v.caution)):''}</div>`:'';
+  $('#bCarCard').innerHTML=v?`${carThumb(v)}<div class="small"><b>${esc(TYPES[v.type]||'')}</b> · ${esc(v.places)} places${v.boite?' · '+esc(v.boite):''}${v.carbu?' · '+esc(v.carbu):''}${v.clim?' · Climatisée':''}${+v.caution>0?'<br>Caution : '+esc(money(v.caution)):''}</div>`:'';
 }
 function renderCal(){
   const t=today();if(!calM) calM=(B.debut&&B.debut>=t?B.debut:t).slice(0,7);
@@ -711,7 +760,7 @@ function carState(v){
   return[nx?`À l'agence. Prochain départ le ${fmtD(nx.debut)}, ${nx.nom}`:"À l'agence, libre",'info'];
 }
 function tabVoit(){
-  $('#tabBody').innerHTML=`<div class="toolbar"><button class="btn blue sm" type="button" data-a="car">Ajouter une voiture</button><span class="small muted">Le kilométrage se met à jour à chaque retour enregistré.</span></div><div class="fleet">${cars(true).map(v=>{const[s,c]=carState(v);return `<div class="fl">${carSVG(v.type,v.couleur)}<div style="flex:1"><h3>${esc(v.nom)}</h3><div class="small muted">${esc(v.immat||'Immatriculation à renseigner')} · ${esc((+v.km||0).toLocaleString('fr-FR'))} km · ${+v.prix>0?esc(money(v.prix))+' / jour':'prix à renseigner'}</div><div style="margin:6px 0"><span class="tag ${c}" style="white-space:normal">${esc(s)}</span>${v.actif===false?' <span class="tag">Masquée du site</span>':''}</div><button class="btn line sm" type="button" data-a="car" data-id="${esc(v.id)}">Modifier</button></div></div>`}).join('')}</div>`;
+  $('#tabBody').innerHTML=`<div class="toolbar"><button class="btn blue sm" type="button" data-a="car">Ajouter une voiture</button><span class="small muted">Le kilométrage se met à jour à chaque retour enregistré.</span></div><div class="fleet">${cars(true).map(v=>{const[s,c]=carState(v);return `<div class="fl">${carThumb(v)}<div style="flex:1"><h3>${esc(v.nom)}</h3><div class="small muted">${esc(v.immat||'Immatriculation à renseigner')} · ${esc((+v.km||0).toLocaleString('fr-FR'))} km · ${+v.prix>0?esc(money(v.prix))+' / jour':'prix à renseigner'}</div><div style="margin:6px 0"><span class="tag ${c}" style="white-space:normal">${esc(s)}</span>${v.actif===false?' <span class="tag">Masquée du site</span>':''}</div><button class="btn line sm" type="button" data-a="car" data-id="${esc(v.id)}">Modifier</button></div></div>`}).join('')}</div>`;
 }
 let WS=null;
 function tabRegl(){
@@ -944,6 +993,41 @@ async function openAdmin(){
 }
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.body,{childList:true,subtree:true});
 if(LAST){$('#qRef').value=LAST.ref||'';$('#qTel').value=LAST.tel||''}
+// Galerie de photos : défilement au doigt, flèches, miniatures, clavier
+let GAL=null;
+function openGal(id,start){
+  const p=PHOTOS[id],v=carById(id);if(!p) return;
+  GAL={id,i:0,n:p.n};
+  $('#galT').textContent=v?v.nom:'';
+  $('#galTrack').innerHTML=Array.from({length:p.n},(_,k)=>`<figure><img src="${photoSrc(id,k+1)}" width="1440" height="960" alt="${esc((v?v.nom+' : ':'')+(p.legendes[k]||'photo '+(k+1)))}" loading="${k<2?'eager':'lazy'}" decoding="async"></figure>`).join('');
+  $('#galThumbs').innerHTML=Array.from({length:p.n},(_,k)=>`<button type="button" data-gi="${k}" aria-label="Photo ${k+1}"><img src="${photoSrc(id,k+1)}" alt="" loading="lazy" decoding="async"></button>`).join('');
+  const d=$('#gal');if(!d.open) d.showModal();
+  galGo(start||0,false);
+}
+function galGo(i,smooth=true){
+  if(!GAL) return;const from=GAL.i;GAL.i=Math.max(0,Math.min(GAL.n-1,i));
+  const t=$('#galTrack'),f=t.children[GAL.i];
+  if(f) t.scrollTo({left:f.offsetLeft,behavior:smooth&&Math.abs(GAL.i-from)<2&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});
+  galSync();
+}
+function galSync(){
+  if(!GAL) return;const p=PHOTOS[GAL.id];
+  $('#galN').textContent=`${GAL.i+1} / ${GAL.n}${p.legendes[GAL.i]?' · '+p.legendes[GAL.i]:''}`;
+  [...$('#galThumbs').children].forEach((b,k)=>{b.setAttribute('aria-current',k===GAL.i);if(k===GAL.i) b.scrollIntoView({block:'nearest',inline:'nearest'})});
+}
+$('#galTrack').addEventListener('scroll',()=>{if(!GAL) return;const t=$('#galTrack'),i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));if(i!==GAL.i){GAL.i=i;galSync()}},{passive:true});
+addEventListener('resize',()=>{if(GAL) galGo(GAL.i,false)});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-gal],[data-gnav],[data-gi],[data-gclose],#galBook');if(!t) return;
+  if(t.dataset.gal) openGal(t.dataset.gal);
+  else if(t.dataset.gnav&&GAL) galGo(GAL.i+(+t.dataset.gnav));
+  else if(t.dataset.gi!=null&&GAL) galGo(+t.dataset.gi);
+  else if(t.dataset.gclose!=null) $('#gal').close();
+  else if(t.id==='galBook'&&GAL){const id=GAL.id;$('#gal').close();SENT=null;B.car=id;saveDraft();renderCarSel();onDates();$('#reserver').scrollIntoView()}
+});
+$('#gal').addEventListener('keydown',e=>{if(!GAL) return;if(e.key==='ArrowRight'){e.preventDefault();galGo(GAL.i+1)}else if(e.key==='ArrowLeft'){e.preventDefault();galGo(GAL.i-1)}});
+$('#gal').addEventListener('close',()=>{GAL=null;$('#galTrack').innerHTML='';$('#galThumbs').innerHTML=''});
+
 // Apparition douce des blocs au défilement, et ombre de l'en-tête
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const IO=!RM&&'IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es) if(e.isIntersecting){e.target.classList.add('in');IO.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'}):null;
