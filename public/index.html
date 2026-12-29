@@ -357,9 +357,49 @@ table.tarif td:nth-child(3) b{font:800 23px "Barlow Condensed",Barlow,sans-serif
 @keyframes faqin{from{opacity:0;transform:translateY(-6px)}}
 @media(hover:hover) and (pointer:fine){.faq summary:hover::after{transform:scale(1.12)}.faq details[open] summary:hover::after{transform:rotate(45deg) scale(1.12)}}
 @media(max-width:600px){.tscroll{padding:2px 14px}.faq summary{font-size:19px}table.tarif thead{display:none}table.tarif tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n p" "s c";column-gap:12px;row-gap:2px;padding:12px 0;border-bottom:1px solid var(--line)}table.tarif tbody tr:last-child{border-bottom:0}table.tarif td{display:block;border:0;padding:0;font-size:16px}table.tarif td:nth-child(1){grid-area:n;align-self:center}table.tarif td:nth-child(2){grid-area:s;color:var(--mute);font-size:14px}table.tarif td:nth-child(3){grid-area:p;text-align:end;white-space:nowrap}table.tarif td:nth-child(4){grid-area:c;text-align:end;color:var(--mute);font-size:14px;white-space:nowrap}table.tarif td:nth-child(4)::before{content:"Caution "}}
+/* ---------- chiffres clés, route de « Comment ça marche », titre mot par mot ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:4px 0 28px;padding-bottom:28px;border-bottom:1px solid rgba(238,176,33,.25)}
+.stats .st b{display:block;font:800 clamp(30px,4vw,52px)/1 "Barlow Condensed",Barlow,sans-serif;color:var(--sun);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats .st b small{font-size:.5em;font-weight:700;color:#f4f1ea}
+.stats .st>span{display:block;margin-top:8px;color:#cfcabf;font-size:15px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+.trip{position:relative;margin-top:6px}
+.trip .steps3>div{border-top:0;padding-top:0}
+.road{position:absolute;inset:0;pointer-events:none}
+.road .lane{position:absolute;background:#1d1d22;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.road .lane::after{content:"";position:absolute}
+.road .fill{position:absolute;border-radius:2px;background:var(--sun);box-shadow:0 0 10px rgba(238,176,33,.6)}
+.road .dot{position:absolute;display:none;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--bg2);border:3px solid #1d1d22;transition:background .35s ease,border-color .35s ease,box-shadow .35s ease,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.road .dot.on{background:var(--sun);border-color:var(--sun);box-shadow:0 0 0 6px rgba(238,176,33,.25);transform:scale(1.15)}
+.road .mini{position:absolute;left:0;top:0;width:64px;height:30px;display:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+.trip.ready .road .dot,.trip.ready .road .mini{display:block}
+.trip.ready .steps3>div{opacity:.45;transition:opacity .5s ease,transform .35s cubic-bezier(.2,.7,.2,1)}
+.trip.ready .steps3>div.on{opacity:1}
+@media(min-width:760px){
+.steps3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.trip{padding-top:66px}
+.road .lane{left:0;right:0;top:35px;height:10px}
+.road .lane::after{left:6px;right:6px;top:4px;height:2px;background:repeating-linear-gradient(90deg,rgba(238,176,33,.5) 0 12px,transparent 12px 24px)}
+.road .fill{left:0;right:0;top:39px;height:2px;transform-origin:0 50%}
+}
+@media(max-width:759px){
+.steps3{grid-template-columns:minmax(0,1fr)}
+.trip{padding-left:50px}
+.road .lane{top:0;bottom:0;left:14px;width:10px}
+.road .lane::after{top:6px;bottom:6px;left:4px;width:2px;background:repeating-linear-gradient(180deg,rgba(238,176,33,.5) 0 12px,transparent 12px 24px)}
+.road .fill{top:0;bottom:0;left:18px;width:2px;transform-origin:50% 0}
+}
+.hero h1.split{animation:none}
+.split .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .05em .14em;margin:0 -.05em -.14em}
+.split .w{display:inline-block;animation:wordup .9s cubic-bezier(.2,.75,.15,1) backwards;animation-delay:calc(.1s + var(--i) * .065s)}
+@keyframes wordup{from{opacity:0;transform:translateY(105%) rotate(5deg)}}
+.stage .kb{display:block;transform-origin:50% 60%}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1!important;transform:none!important}}
 </style>
+<script src="/js/gsap-3.15.1.min.js" defer></script>
+<script src="/js/ScrollTrigger-3.15.1.min.js" defer></script>
+<script src="/js/anim.js" defer></script>
 <!--seo:ld--><script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRental","@id":"https://siya-auto.com/#agence","name":"Siya Auto","url":"https://siya-auto.com/","logo":"https://siya-auto.com/img/logo.png","image":["https://siya-auto.com/img/partage.jpg","https://siya-auto.com/img/voitures.jpg"],"description":"Location de voiture à Abidjan avec ou sans chauffeur : SUV récents (Hyundai Santa Fe, Palisade et Kona, Kia Sportage), livraison dans Abidjan, réservation en ligne en 2 minutes.","slogan":"Votre partenaire de confiance en location de véhicules","areaServed":{"@type":"City","name":"Abidjan"},"currenciesAccepted":"XOF","telephone":"+225 07 58 82 85 25","address":{"@type":"PostalAddress","streetAddress":"Treichville, près du Palais des Sports, Abidjan","addressCountry":"CI","addressLocality":"Abidjan"},"priceRange":"50 000 – 80 000 FCFA par jour","makesOffer":[{"@type":"Offer","name":"Location Hyundai Santa Fe 2025","price":80000,"priceCurrency":"XOF","priceSpecification":{"@type":"UnitPriceSpecification","price":80000,"priceCurrency":"XOF","unitCode":"DAY","unitText":"jour"},"itemOffered":{"@type":"Car","name":"Hyundai Santa Fe 2025","brand":{"@type":"Brand","name":"Hyundai"},"model":"Santa Fe","vehicleModelDate":"2025","vehicleSeatingCapacity":7,"bodyType":"SUV"}},{"@type":"Offer","name":"Location Hyundai Santa Fe 2024","price":70000,"priceCurrency":"XOF","priceSpecification":{"@type":"UnitPriceSpecification","price":70000,"priceCurrency":"XOF","unitCode":"DAY","unitText":"jour"},"itemOffered":{"@type":"Car","name":"Hyundai Santa Fe 2024","brand":{"@type":"Brand","name":"Hyundai"},"model":"Santa Fe","vehicleModelDate":"2024","vehicleSeatingCapacity":5,"bodyType":"SUV","image":"https://siya-auto.com/img/voitures/v5/carte.jpg"}},{"@type":"Offer","name":"Location Hyundai Palisade 2021","price":75000,"priceCurrency":"XOF","priceSpecification":{"@type":"UnitPriceSpecification","price":75000,"priceCurrency":"XOF","unitCode":"DAY","unitText":"jour"},"itemOffered":{"@type":"Car","name":"Hyundai Palisade 2021","brand":{"@type":"Brand","name":"Hyundai"},"model":"Palisade","vehicleModelDate":"2021","vehicleSeatingCapacity":7,"bodyType":"SUV"}},{"@type":"Offer","name":"Location Hyundai Kona 2025","price":50000,"priceCurrency":"XOF","priceSpecification":{"@type":"UnitPriceSpecification","price":50000,"priceCurrency":"XOF","unitCode":"DAY","unitText":"jour"},"itemOffered":{"@type":"Car","name":"Hyundai Kona 2025","brand":{"@type":"Brand","name":"Hyundai"},"model":"Kona","vehicleModelDate":"2025","vehicleSeatingCapacity":5,"bodyType":"SUV"}},{"@type":"Offer","name":"Location Kia Sportage 2025","price":60000,"priceCurrency":"XOF","priceSpecification":{"@type":"UnitPriceSpecification","price":60000,"priceCurrency":"XOF","unitCode":"DAY","unitText":"jour"},"itemOffered":{"@type":"Car","name":"Kia Sportage 2025","brand":{"@type":"Brand","name":"Kia"},"model":"Sportage","vehicleModelDate":"2025","vehicleSeatingCapacity":5,"bodyType":"SUV"}}]}</script><!--/seo:ld-->
 </head>
 <body>
@@ -379,7 +419,7 @@ table.tarif td:nth-child(3) b{font:800 23px "Barlow Condensed",Barlow,sans-serif
 <div class="wrap">
 <div>
 <p class="slogan">Votre partenaire de confiance en location de véhicules</p>
-<h1>La bonne voiture à Abidjan, pour les jours qu'il vous faut</h1>
+<h1 class="split"><span class="wm"><span class="w" style="--i:0">La</span></span> <span class="wm"><span class="w" style="--i:1">bonne</span></span> <span class="wm"><span class="w" style="--i:2">voiture</span></span> <span class="wm"><span class="w" style="--i:3">à</span></span> <span class="wm"><span class="w" style="--i:4">Abidjan,</span></span> <span class="wm"><span class="w" style="--i:5">pour</span></span> <span class="wm"><span class="w" style="--i:6">les</span></span> <span class="wm"><span class="w" style="--i:7">jours</span></span> <span class="wm"><span class="w" style="--i:8">qu'il</span></span> <span class="wm"><span class="w" style="--i:9">vous</span></span> <span class="wm"><span class="w" style="--i:10">faut</span></span></h1>
 <p class="lead">Location de SUV récents, avec ou sans chauffeur. Choisissez vos dates, voyez tout de suite le prix total, et réservez en deux minutes.</p>
 <div class="chips"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Réservation en 2 minutes</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Facture immédiate</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Livraison dans Abidjan</span></div>
 </div>
@@ -391,11 +431,17 @@ table.tarif td:nth-child(3) b{font:800 23px "Barlow Condensed",Barlow,sans-serif
 </form>
 </div>
 </section>
-<div class="stage"><img src="/img/voitures.jpg" width="1536" height="370" alt="Trois SUV blancs de Siya Auto : Hyundai Santa Fe, Hyundai Palisade et Kia Sportage"><p>Photo non contractuelle</p></div>
+<div class="stage"><span class="kb"><img src="/img/voitures.jpg" width="1536" height="370" alt="Trois SUV blancs de Siya Auto : Hyundai Santa Fe, Hyundai Palisade et Kia Sportage"></span><p>Photo non contractuelle</p></div>
 
 <section class="band feats" id="atouts">
 <div class="wrap">
 <h2 data-rv>Pourquoi louer chez Siya Auto</h2>
+<div class="stats" id="stats">
+<div class="st"><b><span class="ct" data-n="5">5</span></b><span id="stCars">SUV récents à louer</span></div>
+<div class="st"><b><small>dès </small><span class="ct" data-n="50000">50&#8239;000</span><small id="stDev"> FCFA</small></b><span>par jour</span></div>
+<div class="st"><b>−<span class="ct" data-n="25">25</span>&nbsp;%</b><span id="stRem">dès 30 jours de location</span></div>
+<div class="st"><b><span class="ct" data-n="2">2</span>&nbsp;min</b><span>pour réserver en ligne</span></div>
+</div>
 <div class="fgrid">
 <div class="feat" data-rv><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2-5c.4-1 1.2-1.5 2.2-1.5h9.6c1 0 1.8.5 2.2 1.5l2 5v4h-2.5M3 13v4h2.5M3 13h18M9 17h6"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg></div><h3>Des voitures récentes</h3><p id="featCars">Des SUV récents, prêts à partir.</p></div>
 <div class="feat" data-rv><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3>Le prix exact, tout de suite</h3><p>Votre facture se calcule pendant que vous choisissez. Aucune surprise à l'agence.</p></div>
@@ -468,10 +514,13 @@ table.tarif td:nth-child(3) b{font:800 23px "Barlow Condensed",Barlow,sans-serif
 <section class="band book" id="comment">
 <div class="wrap">
 <h2 data-rv>Comment ça marche</h2>
+<div class="trip" id="trip">
+<div class="road" aria-hidden="true"><i class="lane"></i><i class="fill"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><svg class="mini" viewBox="0 0 64 30"><ellipse cx="32" cy="28" rx="27" ry="1.8" fill="rgba(0,0,0,.28)"/><path d="M3 22V13.5Q3 10.5 6 9.6L14.5 8.2L20.5 4.6Q22.5 3.5 25.5 3.5H38Q41 3.5 43 5.4L49.5 11.2L58 12.6Q62 13.3 62 17.2V22Z" fill="#eeb021"/><path d="M22 6.2L25.6 5.3H37.4Q39.2 5.3 40.6 6.7L45.2 11.1H18.6Z" fill="#141416"/><path d="M31.2 5.3V11.1" stroke="#eeb021" stroke-width="1.6"/><path d="M4 18.6H61" stroke="#c98a0c" stroke-width="1"/><rect x="58.8" y="14.2" width="3" height="1.8" rx=".9" fill="#fff6d6"/><rect x="3" y="13.8" width="2.2" height="2.4" rx=".8" fill="#d23b2a"/><g class="whl" data-c="15 22"><circle cx="15" cy="22" r="5.6" fill="#141416"/><path d="M15 16.8V27.2M9.8 22H20.2" stroke="#77777d" stroke-width="1.2"/><circle cx="15" cy="22" r="2.2" fill="#eeb021"/></g><g class="whl" data-c="50 22"><circle cx="50" cy="22" r="5.6" fill="#141416"/><path d="M50 16.8V27.2M44.8 22H55.2" stroke="#77777d" stroke-width="1.2"/><circle cx="50" cy="22" r="2.2" fill="#eeb021"/></g></svg></div>
 <div class="steps3">
-<div data-rv><h3>1. Vos dates, votre voiture</h3><p>Le calendrier montre les jours libres. Le prix total s'affiche tout de suite, options comprises.</p></div>
-<div data-rv><h3>2. L'agence confirme</h3><p>Votre réservation est enregistrée avec sa facture. L'agence vous appelle pour la confirmer.</p></div>
-<div data-rv><h3>3. Vous prenez la route</h3><p>Le jour venu, vous récupérez les clés avec votre permis et votre pièce d'identité.</p></div>
+<div><h3>1. Vos dates, votre voiture</h3><p>Le calendrier montre les jours libres. Le prix total s'affiche tout de suite, options comprises.</p></div>
+<div><h3>2. L'agence confirme</h3><p>Votre réservation est enregistrée avec sa facture. L'agence vous appelle pour la confirmer.</p></div>
+<div><h3>3. Vous prenez la route</h3><p>Le jour venu, vous récupérez les clés avec votre permis et votre pièce d'identité.</p></div>
+</div>
 </div>
 <h3 style="margin-top:28px">Conditions de location</h3>
 <ul id="conds"><!--seo:conds--><li>Permis de conduire valide et pièce d&#39;identité exigés à la remise des clés.</li><li>Caution remboursable au retour, selon l&#39;état de la voiture.</li><li>Carburant à la charge du client : la voiture est rendue avec le même niveau qu&#39;au départ.</li><li>Location comptée par jour, du premier au dernier jour inclus.</li><li>Toute prolongation doit être demandée à l&#39;agence avant la date de retour.</li><li>Hors d&#39;Abidjan avec chauffeur, le repas et l&#39;hébergement du chauffeur sont à la charge du client.</li><!--/seo:conds--></ul>
@@ -716,6 +765,16 @@ function renderFeats(){
   const el=$('#featCars'),vs=cars();if(!el||!vs.length) return;
   const ys=vs.map(v=>+((/\b(20\d\d)\b/.exec(v.nom)||[])[1]||0)).filter(Boolean),a=Math.min(...ys),b=Math.max(...ys);
   el.textContent=(ys.length?(a===b?`Des modèles ${a}`:`Des modèles de ${a} à ${b}`):'Des voitures récentes')+(vs.every(v=>v.clim)?', tous climatisés.':'.');
+  // chiffres clés du bandeau (ils défilent jusqu'à leur valeur grâce à /js/anim.js)
+  const st=$('#stats');
+  if(st){
+    const ct=st.querySelectorAll('.ct'),prix=vs.map(v=>+v.prix).filter(n=>n>0),rem=(cfg().remises||[]).filter(r=>+r.pct>0&&+r.min>0).sort((x,y)=>y.pct-x.pct)[0];
+    const set=(e,n)=>{e.dataset.n=n;if(e.dataset.done!=='0'&&!e.classList.contains('counting')) e.textContent=(+n).toLocaleString('fr-FR')};
+    set(ct[0],vs.length);$('#stCars').textContent=(vs.every(v=>v.type==='suv')?'SUV récents':'voitures récentes')+' à louer';
+    if(prix.length) set(ct[1],Math.min(...prix));
+    $('#stDev').textContent=' '+(cfg().agence.devise||'FCFA');
+    ct[2].closest('.st').hidden=!rem;if(rem){set(ct[2],+rem.pct);$('#stRem').textContent='dès '+rem.min+' jours de location'}
+  }
 }
 function syncInputs(){
   $('#bStart').value=B.debut;$('#bEnd').value=B.fin;$('#bHour').value=B.heure;
