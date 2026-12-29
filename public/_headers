@@ -5,9 +5,6 @@ https://:project.pages.dev/*
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
 
-# Bibliothèques d'animation : le nom contient la version, on peut les garder longtemps en cache
+# Bibliothèque d'animation : le nom contient la version, on peut la garder longtemps en cache
 /js/gsap-3.15.1.min.js
-  Cache-Control: public, max-age=31536000, immutable
-
-/js/ScrollTrigger-3.15.1.min.js
   Cache-Control: public, max-age=31536000, immutable

@@ -1,17 +1,18 @@
 // Animations au défilement de la page Siya Auto :
 // la petite voiture qui roule le long des étapes de « Comment ça marche »,
 // les chiffres du bandeau qui défilent jusqu'à leur valeur, la grande photo qui glisse.
-// GSAP et ScrollTrigger sont gratuits, même pour un site commercial (https://gsap.com/standard-license).
+// GSAP est gratuit, même pour un site commercial (https://gsap.com/standard-license).
+// La position de chaque élément est relue à chaque mouvement de la page : rien à recalculer
+// quand le catalogue arrive, et le défilement du visiteur n'est jamais interrompu.
 // Sans GSAP, ou si le visiteur demande moins de mouvement, tout s'affiche directement à l'état final.
 (() => {
   'use strict';
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const G = !RM && window.gsap && window.ScrollTrigger ? window.gsap : null;
-  if (G) {
-    G.registerPlugin(window.ScrollTrigger);
-    document.documentElement.classList.add('gs');
-  }
+  const G = !RM && window.gsap ? window.gsap : null;
+  if (G) document.documentElement.classList.add('gs');
   const fmt = n => Math.round(n).toLocaleString('fr-FR');
+  const clamp = v => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const jobs = []; // ce qui se met à jour quand la page défile
 
   // 1) La petite voiture roule le long des trois étapes
   const trip = document.getElementById('trip');
@@ -51,49 +52,56 @@
     new ResizeObserver(layout).observe(trip);
     if (G) {
       const o = { p: 0 };
-      G.to(o, {
-        p: 1, ease: 'none',
-        onUpdate: () => { p = o.p; draw(); },
-        scrollTrigger: { trigger: trip, start: 'top 78%', end: 'bottom 50%', scrub: 0.8 }
-      });
+      const go = G.quickTo(o, 'p', { duration: 0.7, ease: 'power3.out', onUpdate: () => { p = o.p; draw(); } });
+      // départ quand la route arrive aux trois quarts de l'écran, arrivée quand elle passe le milieu
+      jobs.push(vh => { const r = trip.getBoundingClientRect(); go(clamp((vh * 0.78 - r.top) / (r.height + vh * 0.28))); });
     }
   }
 
   // 2) Les chiffres du bandeau défilent jusqu'à leur valeur
   const stats = document.getElementById('stats');
-  if (stats && G) {
+  if (stats && G && 'IntersectionObserver' in window) {
     const cts = [...stats.querySelectorAll('.ct')], boxes = [...stats.querySelectorAll('.st')];
     cts.forEach(el => { el.dataset.done = '0'; el.textContent = '0'; });
     G.set(boxes, { y: 26, opacity: 0 });
-    window.ScrollTrigger.create({
-      trigger: stats, start: 'top 88%', once: true,
-      onEnter: () => {
-        G.to(boxes, { y: 0, opacity: 1, duration: 0.8, stagger: 0.12, ease: 'power3.out' });
-        cts.forEach((el, i) => {
-          const o = { p: 0 };
-          el.classList.add('counting');
-          G.to(o, {
-            p: 1, duration: 1.8, delay: 0.15 + i * 0.12, ease: 'power3.out',
-            onUpdate: () => { el.textContent = fmt((+el.dataset.n || 0) * o.p); },
-            onComplete: () => { el.classList.remove('counting'); el.dataset.done = '1'; el.textContent = fmt(+el.dataset.n || 0); }
-          });
+    const io = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      G.to(boxes, { y: 0, opacity: 1, duration: 0.8, stagger: 0.12, ease: 'power3.out' });
+      cts.forEach((el, i) => {
+        const o = { p: 0 };
+        el.classList.add('counting');
+        G.to(o, {
+          p: 1, duration: 1.8, delay: 0.15 + i * 0.12, ease: 'power3.out',
+          onUpdate: () => { el.textContent = fmt((+el.dataset.n || 0) * o.p); },
+          onComplete: () => { el.classList.remove('counting'); el.dataset.done = '1'; el.textContent = fmt(+el.dataset.n || 0); }
         });
-      }
-    });
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    io.observe(stats);
   }
 
   // 3) La grande photo des voitures se rapproche et glisse au fil du défilement
-  const kb = document.querySelector('.stage .kb');
+  const stage = document.querySelector('.stage'), kb = stage && stage.querySelector('.kb');
   if (kb && G) {
-    G.fromTo(kb, { scale: 1, xPercent: 0 }, {
-      scale: 1.12, xPercent: -4, ease: 'none',
-      scrollTrigger: { trigger: '.stage', start: 'top bottom', end: 'bottom top', scrub: 1 }
+    const q = prop => G.quickTo(kb, prop, { duration: 1, ease: 'power2.out' });
+    const sx = q('scaleX'), sy = q('scaleY'), xp = q('xPercent');
+    jobs.push(vh => {
+      const r = stage.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      const t = clamp((vh - r.top) / (vh + r.height));
+      sx(1 + 0.12 * t); sy(1 + 0.12 * t); xp(-4 * t);
     });
   }
 
-  // La page change de hauteur quand le catalogue arrive : on recalcule les points de départ
-  if (G) {
-    let t = 0;
-    new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => window.ScrollTrigger.refresh(), 150); }).observe(document.body);
+  // Une mise à jour par image, seulement quand la page bouge
+  if (jobs.length) {
+    let raf = 0;
+    const tick = () => { raf = 0; const vh = innerHeight; for (const j of jobs) j(vh); };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    new ResizeObserver(ask).observe(document.body); // le catalogue arrive, l'espace gérant s'ouvre…
+    ask();
   }
 })();
