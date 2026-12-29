@@ -12,6 +12,10 @@ Il tourne sur **Cloudflare Pages** avec une base de données **Cloudflare D1**. 
 |---|---|
 | `public/index.html` | Le site (pages client et espace gérant) |
 | `functions/api/[[route]].js` | Le serveur : catalogue, réservations, connexion du gérant |
+| `functions/index.js` | La page d'accueil, complétée à chaque visite avec les tarifs, les questions fréquentes et les données pour Google |
+| `functions/sitemap.xml.js` | Le plan du site pour Google, avec les photos des voitures |
+| `lib/seo.js` | Ce que Google lit : titre, description, tarifs, questions fréquentes, fiche « AutoRental » |
+| `public/robots.txt`, `public/_headers` | Accès des robots de recherche ; les adresses de test `*.pages.dev` restent hors de Google |
 | `schema.sql` | Création de la base de données, avec vos 5 voitures et vos réglages |
 | `wrangler.toml` | Réglages Cloudflare (nom du projet, liaison avec la base) |
 
@@ -33,6 +37,7 @@ Il tourne sur **Cloudflare Pages** avec une base de données **Cloudflare D1**. 
 - Les clients retrouvent leur facture dans « Ma réservation » avec leur référence et leur téléphone.
 - L'espace gérant est à l'adresse `/#gerant` (lien en bas du site). La connexion dure 30 jours sur l'appareil.
 - Pour changer le site, demandez-le à Claude : il modifie le code sur GitHub et Cloudflare met le site à jour.
+- Les tarifs, les questions fréquentes et les coordonnées que lit Google viennent des réglages de l'espace gérant : un changement de prix y apparaît à la visite suivante.
 
 ## Pour un développeur
 
@@ -42,3 +47,5 @@ printf 'ADMIN_PASSWORD=test\nSESSION_SECRET=test\n' > .dev.vars
 wrangler d1 execute siya-auto --local --file=schema.sql
 wrangler pages dev public
 ```
+
+Après avoir changé `lib/seo.js` ou les réglages de départ, `node outils/maj-seo.mjs` remet à jour le contenu de secours de `public/index.html`.

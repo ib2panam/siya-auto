@@ -1,0 +1,6 @@
+# Les adresses de test (*.pages.dev) ne doivent pas apparaître dans Google : seule siya-auto.com compte.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

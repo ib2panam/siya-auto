@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Siya Auto · Location de voitures à Abidjan</title>
-<meta name="description" content="Siya Auto : location de SUV à Abidjan, avec ou sans chauffeur. Choisissez vos dates, voyez le prix total et réservez en ligne en deux minutes.">
+<title>Location de voiture à Abidjan avec ou sans chauffeur | Siya Auto</title>
+<!--seo:desc--><meta name="description" content="Location de voiture à Abidjan avec ou sans chauffeur : SUV récents (Hyundai Santa Fe, Palisade et Kona, Kia Sportage), livraison dans Abidjan, réservation en ligne en 2 minutes."><!--/seo:desc-->
+<link rel="canonical" href="https://siya-auto.com/">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0c0c0f">
 <link rel="icon" type="image/png" href="/img/icone.png">
 <link rel="apple-touch-icon" href="/img/icone.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Siya Auto">
-<meta property="og:title" content="Siya Auto · Location de véhicules à Abidjan">
-<meta property="og:description" content="Votre partenaire de confiance en location de véhicules. Choisissez vos dates et réservez en ligne.">
+<meta property="og:title" content="Siya Auto · Location de voiture à Abidjan">
+<meta property="og:description" content="Votre partenaire de confiance en location de véhicules : SUV récents, avec ou sans chauffeur. Choisissez vos dates et réservez en ligne.">
 <meta property="og:url" content="https://siya-auto.com/">
 <meta property="og:image" content="https://siya-auto.com/img/partage.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="800">
@@ -330,15 +332,42 @@ footer a:hover{background-size:100% 2px}
 .car .pic.ph:hover .nb{background:var(--sun);color:#111}
 .car .pic.ph:hover .nb svg{stroke:#111}
 }
+/* ---------- tarifs et questions fréquentes ---------- */
+.tlead{font-size:17px;max-width:70ch;margin:0 0 18px}
+.tscroll{overflow-x:auto;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:4px 16px}
+table.tarif td{vertical-align:middle;font-size:16px}
+table.tarif tbody tr:last-child td{border-bottom:0}
+table.tarif td:nth-child(3) b{font:800 23px "Barlow Condensed",Barlow,sans-serif}
+.tx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin-top:16px}
+.tbox{background:var(--bg2);border-radius:18px;padding:16px 20px}
+.tbox h3{margin-bottom:8px}
+.tbox ul{margin:0;padding-left:20px}
+.tbox li{margin:5px 0}
+.tcta{margin:22px 0 0}
+.faq{max-width:900px;border-top:1.5px solid var(--line)}
+.faq details{border-bottom:1.5px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 2px;font:700 21px/1.2 "Barlow Condensed",Barlow,sans-serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(var(--sunk),var(--sunk)) center/12px 2px no-repeat,linear-gradient(var(--sunk),var(--sunk)) center/2px 12px no-repeat,var(--sun);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:focus-visible{outline:2px solid var(--sun);outline-offset:3px;border-radius:8px}
+.faq .ans{padding:0 2px 18px;max-width:72ch}
+.faq .ans p{margin:0}
+.faq details[open] .ans{animation:faqin .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes faqin{from{opacity:0;transform:translateY(-6px)}}
+@media(hover:hover) and (pointer:fine){.faq summary:hover::after{transform:scale(1.12)}.faq details[open] summary:hover::after{transform:rotate(45deg) scale(1.12)}}
+@media(max-width:600px){.tscroll{padding:2px 14px}.faq summary{font-size:19px}table.tarif thead{display:none}table.tarif tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n p" "s c";column-gap:12px;row-gap:2px;padding:12px 0;border-bottom:1px solid var(--line)}table.tarif tbody tr:last-child{border-bottom:0}table.tarif td{display:block;border:0;padding:0;font-size:16px}table.tarif td:nth-child(1){grid-area:n;align-self:center}table.tarif td:nth-child(2){grid-area:s;color:var(--mute);font-size:14px}table.tarif td:nth-child(3){grid-area:p;text-align:end;white-space:nowrap}table.tarif td:nth-child(4){grid-area:c;text-align:end;color:var(--mute);font-size:14px;white-space:nowrap}table.tarif td:nth-child(4)::before{content:"Caution "}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1!important;transform:none!important}}
 </style>
+<!--seo:ld--><script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRental","@id":"https://siya-auto.com/#agence","name":"Siya Auto","url":"https://siya-auto.com/","logo":"https://siya-auto.com/img/logo.png","image":["https://siya-auto.com/img/partage.jpg","https://siya-auto.com/img/voitures.jpg"],"description":"Location de voiture à Abidjan avec ou sans chauffeur : SUV récents (Hyundai Santa Fe, Palisade et Kona, Kia Sportage), livraison dans Abidjan, réservation en ligne en 2 minutes.","slogan":"Votre partenaire de confiance en location de véhicules","areaServed":{"@type":"City","name":"Abidjan"},"currenciesAccepted":"XOF","telephone":"+225 07 58 82 85 25","address":{"@type":"PostalAddress","streetAddress":"Treichville, près du Palais des Sports, Abidjan","addressCountry":"CI","addressLocality":"Abidjan"},"priceRange":"50 000 – 80 000 FCFA par jour","makesOffer":[{"@type":"Offer","name":"Location Hyundai Santa Fe 2025","price":80000,"priceCurrency":"XOF","priceSpecification":{"@type":"UnitPriceSpecification","price":80000,"priceCurrency":"XOF","unitCode":"DAY","unitText":"jour"},"itemOffered":{"@type":"Car","name":"Hyundai Santa Fe 2025","brand":{"@type":"Brand","name":"Hyundai"},"model":"Santa Fe","vehicleModelDate":"2025","vehicleSeatingCapacity":7,"bodyType":"SUV"}},{"@type":"Offer","name":"Location Hyundai Santa Fe 2024","price":70000,"priceCurrency":"XOF","priceSpecification":{"@type":"UnitPriceSpecification","price":70000,"priceCurrency":"XOF","unitCode":"DAY","unitText":"jour"},"itemOffered":{"@type":"Car","name":"Hyundai Santa Fe 2024","brand":{"@type":"Brand","name":"Hyundai"},"model":"Santa Fe","vehicleModelDate":"2024","vehicleSeatingCapacity":5,"bodyType":"SUV","image":"https://siya-auto.com/img/voitures/v5/carte.jpg"}},{"@type":"Offer","name":"Location Hyundai Palisade 2021","price":75000,"priceCurrency":"XOF","priceSpecification":{"@type":"UnitPriceSpecification","price":75000,"priceCurrency":"XOF","unitCode":"DAY","unitText":"jour"},"itemOffered":{"@type":"Car","name":"Hyundai Palisade 2021","brand":{"@type":"Brand","name":"Hyundai"},"model":"Palisade","vehicleModelDate":"2021","vehicleSeatingCapacity":7,"bodyType":"SUV"}},{"@type":"Offer","name":"Location Hyundai Kona 2025","price":50000,"priceCurrency":"XOF","priceSpecification":{"@type":"UnitPriceSpecification","price":50000,"priceCurrency":"XOF","unitCode":"DAY","unitText":"jour"},"itemOffered":{"@type":"Car","name":"Hyundai Kona 2025","brand":{"@type":"Brand","name":"Hyundai"},"model":"Kona","vehicleModelDate":"2025","vehicleSeatingCapacity":5,"bodyType":"SUV"}},{"@type":"Offer","name":"Location Kia Sportage 2025","price":60000,"priceCurrency":"XOF","priceSpecification":{"@type":"UnitPriceSpecification","price":60000,"priceCurrency":"XOF","unitCode":"DAY","unitText":"jour"},"itemOffered":{"@type":"Car","name":"Kia Sportage 2025","brand":{"@type":"Brand","name":"Kia"},"model":"Sportage","vehicleModelDate":"2025","vehicleSeatingCapacity":5,"bodyType":"SUV"}}]}</script><!--/seo:ld-->
 </head>
 <body>
 <div id="root">
 <header><div class="band wrap nav" style="padding-block:8px">
 <a class="logo" href="#top" id="logo"><img src="/img/logo.png" width="44" height="44" alt=""><span id="brand">Siya<em>Auto</em></span></a>
 <a class="l hide-m" href="#voitures">Voitures</a>
+<a class="l hide-m" href="#tarifs">Tarifs</a>
 <a class="l hide-m" href="#suivi">Ma réservation</a>
 <a class="l hide-m" href="#comment">Comment ça marche</a>
 <a class="l hide-m" href="#contact">Contact</a>
@@ -350,8 +379,8 @@ footer a:hover{background-size:100% 2px}
 <div class="wrap">
 <div>
 <p class="slogan">Votre partenaire de confiance en location de véhicules</p>
-<h1>La bonne voiture, pour les jours qu'il vous faut</h1>
-<p class="lead">Choisissez vos dates, voyez tout de suite le prix total, et réservez en deux minutes.</p>
+<h1>La bonne voiture à Abidjan, pour les jours qu'il vous faut</h1>
+<p class="lead">Location de SUV récents, avec ou sans chauffeur. Choisissez vos dates, voyez tout de suite le prix total, et réservez en deux minutes.</p>
 <div class="chips"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Réservation en 2 minutes</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Facture immédiate</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Livraison dans Abidjan</span></div>
 </div>
 <form class="search" id="searchForm">
@@ -378,7 +407,7 @@ footer a:hover{background-size:100% 2px}
 
 <section class="band" id="voitures">
 <div class="wrap">
-<h2 data-rv>Nos voitures</h2>
+<h2 data-rv>Nos voitures de location</h2>
 <p class="muted" id="catLead">Prix par jour. Indiquez vos dates en haut de page pour voir ce qui est libre.</p>
 <p class="small muted" id="catSample" hidden>Catalogue d'exemple : le gérant le remplace par ses voitures et ses prix.</p>
 <div class="filters" id="filters" role="group" aria-label="Filtrer par type"></div>
@@ -445,7 +474,21 @@ footer a:hover{background-size:100% 2px}
 <div data-rv><h3>3. Vous prenez la route</h3><p>Le jour venu, vous récupérez les clés avec votre permis et votre pièce d'identité.</p></div>
 </div>
 <h3 style="margin-top:28px">Conditions de location</h3>
-<ul id="conds"></ul>
+<ul id="conds"><!--seo:conds--><li>Permis de conduire valide et pièce d&#39;identité exigés à la remise des clés.</li><li>Caution remboursable au retour, selon l&#39;état de la voiture.</li><li>Carburant à la charge du client : la voiture est rendue avec le même niveau qu&#39;au départ.</li><li>Location comptée par jour, du premier au dernier jour inclus.</li><li>Toute prolongation doit être demandée à l&#39;agence avant la date de retour.</li><li>Hors d&#39;Abidjan avec chauffeur, le repas et l&#39;hébergement du chauffeur sont à la charge du client.</li><!--/seo:conds--></ul>
+</div>
+</section>
+
+<section class="band" id="tarifs">
+<div class="wrap">
+<h2 data-rv>Nos tarifs de location</h2>
+<!--seo:tarifs--><p class="tlead">Siya Auto loue des SUV récents à Abidjan, avec ou sans chauffeur, depuis son agence de Treichville, près du Palais des Sports. Toutes les voitures sont climatisées. Le prix total de votre location s'affiche dès que vous choisissez vos dates.</p><div class="tscroll"><table class="t tarif"><thead><tr><th>Voiture</th><th>Places</th><th>Prix par jour</th><th>Caution</th></tr></thead><tbody><tr><td data-l="Voiture"><b>Hyundai Santa Fe 2025</b></td><td data-l="Places">7 places</td><td data-l="Prix par jour"><b>80 000 FCFA</b></td><td data-l="Caution">250 000 FCFA</td></tr><tr><td data-l="Voiture"><b>Hyundai Santa Fe 2024</b></td><td data-l="Places">5 places</td><td data-l="Prix par jour"><b>70 000 FCFA</b></td><td data-l="Caution">250 000 FCFA</td></tr><tr><td data-l="Voiture"><b>Hyundai Palisade 2021</b></td><td data-l="Places">7 places</td><td data-l="Prix par jour"><b>75 000 FCFA</b></td><td data-l="Caution">250 000 FCFA</td></tr><tr><td data-l="Voiture"><b>Hyundai Kona 2025</b></td><td data-l="Places">5 places</td><td data-l="Prix par jour"><b>50 000 FCFA</b></td><td data-l="Caution">150 000 FCFA</td></tr><tr><td data-l="Voiture"><b>Kia Sportage 2025</b></td><td data-l="Places">5 places</td><td data-l="Prix par jour"><b>60 000 FCFA</b></td><td data-l="Caution">150 000 FCFA</td></tr></tbody></table></div><div class="tx"><div class="tbox"><h3>Remises longue durée</h3><ul><li><b>−5 %</b> dès 3 jours de location</li><li><b>−15 %</b> dès 7 jours de location</li><li><b>−25 %</b> dès 30 jours de location</li></ul></div><div class="tbox"><h3>Options</h3><ul><li>Chauffeur : <b>15 000 FCFA</b> par jour</li><li>Sortie hors de la ville : <b>10 000 FCFA</b> par jour</li><li>Livraison et récupération dans Abidjan : <b>5 000 FCFA</b></li><li>Siège enfant : <b>2 000 FCFA</b> par jour</li></ul></div></div><p class="tcta"><a class="btn sun" href="#reserver">Réserver une voiture<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></p><!--/seo:tarifs-->
+</div>
+</section>
+
+<section class="band book" id="questions">
+<div class="wrap">
+<h2 data-rv>Questions fréquentes</h2>
+<div class="faq"><!--seo:faq--><details><summary>Combien coûte la location d&#39;une voiture à Abidjan ?</summary><div class="ans"><p>Chez Siya Auto, de 50 000 FCFA à 80 000 FCFA par jour selon le modèle. Plus vous louez longtemps, moins vous payez : −5 % dès 3 jours, −15 % dès 7 jours, −25 % dès 30 jours. Le prix total, options comprises, s'affiche dès que vous choisissez vos dates.</p></div></details><details><summary>Peut-on louer une voiture avec chauffeur ?</summary><div class="ans"><p>Oui. Le chauffeur coûte 15 000 FCFA par jour. Vous pouvez aussi conduire vous-même. Hors d&#39;Abidjan avec chauffeur, le repas et l&#39;hébergement du chauffeur sont à la charge du client.</p></div></details><details><summary>Livrez-vous la voiture ?</summary><div class="ans"><p>Oui. Livraison et récupération dans Abidjan : 5 000 FCFA.</p></div></details><details><summary>Peut-on sortir d&#39;Abidjan avec la voiture ?</summary><div class="ans"><p>Oui, avec l'option « Sortie hors de la ville » : 10 000 FCFA par jour. Par exemple pour aller à Grand-Bassam, Assinie ou Yamoussoukro.</p></div></details><details><summary>Quels documents faut-il pour louer ?</summary><div class="ans"><p>Permis de conduire valide et pièce d&#39;identité exigés à la remise des clés.</p></div></details><details><summary>Quelle caution faut-il prévoir ?</summary><div class="ans"><p>De 150 000 FCFA à 250 000 FCFA selon la voiture. Caution remboursable au retour, selon l&#39;état de la voiture.</p></div></details><details><summary>Comment payer ?</summary><div class="ans"><p>Paiement à l&#39;agence (espèces ou Mobile Money) à la remise des clés. La caution est rendue au retour de la voiture.</p></div></details><details><summary>Comment réserver ?</summary><div class="ans"><p>En ligne sur ce site, en deux minutes : choisissez vos dates et votre voiture, le prix total s'affiche, puis envoyez votre demande. L'agence vous appelle pour la confirmer. Vous pouvez aussi écrire sur WhatsApp au <a href="https://wa.me/2250758828525" target="_blank" rel="noopener">+225 07 58 82 85 25</a>.</p></div></details><details><summary>Où se trouve l&#39;agence et quand est-elle ouverte ?</summary><div class="ans"><p>Treichville, près du Palais des Sports, Abidjan. Tous les jours, de 8 h à 19 h.</p></div></details><details><summary>Les voitures sont-elles climatisées ?</summary><div class="ans"><p>Oui, toutes nos voitures sont climatisées : des modèles de 2021 à 2025.</p></div></details><details><summary>Avez-vous des sièges enfant ?</summary><div class="ans"><p>Oui : 2 000 FCFA par jour, à cocher au moment de réserver.</p></div></details><!--/seo:faq--></div>
 </div>
 </section>
 
@@ -454,7 +497,7 @@ footer a:hover{background-size:100% 2px}
 </section>
 </main>
 <footer class="band" id="contact">
-<div class="wrap foot" id="foot"></div>
+<div class="wrap foot" id="foot"><!--seo:foot--><div><h3 style="color:#fff;font-size:28px">Siya Auto</h3><p>Location de voitures à Abidjan.</p><p>Tous les jours, de 8 h à 19 h</p></div><div><b>Nous trouver</b><p>Treichville, près du Palais des Sports, Abidjan</p></div><div><b>Nous joindre</b><p>WhatsApp : <a href="https://wa.me/2250758828525" target="_blank" rel="noopener">+225 07 58 82 85 25</a><br></p><p class="small"><a href="#gerant">Espace gérant</a></p></div><!--/seo:foot--></div>
 </footer>
 <a class="fab" id="waFab" hidden target="_blank" rel="noopener" aria-label="Écrire à Siya Auto sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10.5c.3 1.6 2.2 3.6 4.5 4.3l1.2-1.1 1.8.9"/></svg><span>WhatsApp</span></a>
 <dialog id="gal" class="gal" aria-label="Photos de la voiture">
@@ -489,6 +532,7 @@ const fromDmy=s=>{const m=/(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s||'');return m?m
 const money=n=>Math.round(+n||0).toLocaleString('fr-FR')+' '+cfg().agence.devise;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const digits=s=>String(s||'').replace(/\D/g,'');
+const telHref=s=>'tel:'+(/^\s*\+/.test(s)?'+':'')+digits(s);
 const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newRef=()=>'R-'+Array.from({length:5},()=>AL[Math.floor(Math.random()*AL.length)]).join('');
 const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3200)};
@@ -501,7 +545,7 @@ const photoSrc=(id,k)=>'/img/voitures/'+encodeURIComponent(id)+'/'+(k?String(k).
 function carPic(v){
   const p=PHOTOS[v.id];
   if(!p) return `<div class="pic">${carSVG(v.type,v.couleur)}</div>`;
-  return `<button class="pic ph" type="button" data-gal="${esc(v.id)}" aria-label="Voir les ${p.n} photos de ${esc(v.nom)}"><img src="${photoSrc(v.id)}" width="960" height="640" alt="${esc(v.nom)}" loading="lazy" decoding="async"><span class="nb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="13.5" rx="3"/><circle cx="12" cy="13.2" r="3.4"/><path d="M8.5 6.5 10 4.5h4l1.5 2"/></svg>${p.n} photos</span></button>`;
+  return `<button class="pic ph" type="button" data-gal="${esc(v.id)}" aria-label="Voir les ${p.n} photos de ${esc(v.nom)}"><img src="${photoSrc(v.id)}" width="960" height="640" alt="${esc(v.nom)} à louer à Abidjan" loading="lazy" decoding="async"><span class="nb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="13.5" rx="3"/><circle cx="12" cy="13.2" r="3.4"/><path d="M8.5 6.5 10 4.5h4l1.5 2"/></svg>${p.n} photos</span></button>`;
 }
 const carThumb=v=>PHOTOS[v.id]?`<img src="${photoSrc(v.id)}" width="960" height="640" alt="">`:carSVG(v.type,v.couleur);
 const TYPES={citadine:'Citadine',berline:'Berline',suv:'SUV','4x4':'4x4',minibus:'Minibus',pickup:'Pick-up'};
@@ -663,7 +707,8 @@ async function submitBooking(){
 }
 function renderFoot(){
   const A=cfg().agence;{const w=esc(A.nom).split(' ');$('#brand').innerHTML=w.length>1?w.slice(0,-1).join(' ')+'<em>'+w.at(-1)+'</em>':w[0]}
-  $('#foot').innerHTML=`<div><h3 style="color:#fff;font-size:28px">${esc(A.nom)}</h3><p>${esc(A.horaires||'')}</p></div><div><b>Nous trouver</b><p>${esc(A.adresse||'Adresse à compléter')}</p></div><div><b>Nous joindre</b><p>${A.tel?'Téléphone : '+esc(A.tel)+'<br>':''}${A.whatsapp?'WhatsApp : '+esc(A.whatsapp)+'<br>':''}${A.email?'E-mail : '+esc(A.email):''}${!A.tel&&!A.whatsapp&&!A.email?'Coordonnées à compléter':''}</p><p class="small"><a href="#gerant">Espace gérant</a></p></div>`;
+  // même rendu que footHtml() dans lib/seo.js
+  $('#foot').innerHTML=`<div><h3 style="color:#fff;font-size:28px">${esc(A.nom)}</h3><p>Location de voitures à Abidjan.</p><p>${esc(A.horaires||'')}</p></div><div><b>Nous trouver</b><p>${esc(A.adresse||'Adresse à compléter')}</p></div><div><b>Nous joindre</b><p>${A.tel?'Téléphone : <a href="'+telHref(A.tel)+'">'+esc(A.tel)+'</a><br>':''}${digits(A.whatsapp)?'WhatsApp : <a href="https://wa.me/'+digits(A.whatsapp)+'" target="_blank" rel="noopener">'+esc(A.whatsapp)+'</a><br>':''}${A.email?'E-mail : <a href="mailto:'+esc(A.email)+'">'+esc(A.email)+'</a>':''}${!A.tel&&!A.whatsapp&&!A.email?'Coordonnées à compléter':''}</p><p class="small"><a href="#gerant">Espace gérant</a></p></div>`;
   $('#conds').innerHTML=(cfg().conditions||[]).map(c=>`<li>${esc(c)}</li>`).join('');
   const wa=digits(A.whatsapp),fab=$('#waFab');fab.hidden=!wa;if(wa) fab.href='https://wa.me/'+wa+'?text='+encodeURIComponent('Bonjour '+A.nom+', ');
 }

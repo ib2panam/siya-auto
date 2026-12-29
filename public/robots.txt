@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://siya-auto.com/sitemap.xml
