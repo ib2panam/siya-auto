@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suivi GPS · Siya Auto</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0c0c0f">
+<link rel="manifest" href="/suivi.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Siya Suivi">
+<link rel="icon" type="image/png" href="/img/icone.png"><link rel="apple-touch-icon" href="/img/icone.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/vendor/leaflet.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0d10);--soft:light-dark(#f6f4ef,#1f1f25);--ink:light-dark(#141416,#f4f1ea);--mute:light-dark(#62605b,#b0aca3);--line:light-dark(#e3dfd5,#35332e);--sun:#eeb021;--ok:light-dark(#11763f,#53d48d);--bad:light-dark(#b3232c,#ff8088)}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;display:flex;flex-direction:column}
+header{background:#0c0c0f;color:#fff;display:flex;align-items:center;gap:10px;padding:8px 16px;flex:none}
+header b{font:800 22px "Barlow Condensed",sans-serif;margin-right:auto}header a{color:#fff;font-weight:600;padding:10px 0}
+h2{font:800 26px/1.1 "Barlow Condensed",sans-serif;margin:0}p{margin:8px 0}
+button,input,select,.btn{font:inherit;color:inherit;min-height:44px;border-radius:10px}
+button,.btn{border:0;background:var(--soft);font-weight:700;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.sun,.btn.sun{background:var(--sun);color:#1b1500}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,select{width:100%;font-size:16px;border:1.5px solid var(--line);background:var(--bg);padding:8px 12px}
+label{display:block;font-weight:600;margin:14px 0 5px}
+small{font-size:14px;color:var(--mute)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+#log{max-width:420px;margin:40px auto;padding:0 16px;width:100%}
+#app{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,50%)}
+#map{background:var(--soft);z-index:0}#pan{display:flex;flex-direction:column;background:var(--bg)}
+nav{display:flex;gap:6px;padding:12px 16px 6px}nav button{flex:1;padding:8px 4px}nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#body{overflow-y:auto;flex:1;padding:4px 16px 24px}
+.car{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:11px 0;font-weight:400}
+.car i{width:14px;height:34px;border-radius:5px;border:1px solid var(--mute)}.car b,.car small{display:block}.car span:last-child{text-align:right;font-weight:700}
+.nums{display:flex;gap:24px;margin:12px 0}.nums b{display:block;font:800 28px/1 "Barlow Condensed",sans-serif}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row>*{flex:1 1 140px}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;margin:8px 0}
+.al{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line);padding:10px 0}
+input[type=range]{accent-color:var(--sun);padding:0;border:0}
+.mk{background:none;border:0}.mk svg{display:block;filter:drop-shadow(0 2px 2px #0006)}
+.leaflet-tooltip{font:600 13px Barlow,sans-serif}
+@media(min-width:700px){#app{grid-template:minmax(0,1fr)/360px minmax(0,1fr)}#map{order:2}#pan{border-right:1px solid var(--line)}}
+</style></head><body>
+<header><img src="/img/logo.png" width="38" height="38" alt=""><b>Suivi GPS</b><button id="ins" class="sun" hidden>Installer</button><a href="/#gerant">Espace gérant</a></header>
+<form id="log" hidden><h2>Connexion du gérant</h2><label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required><p id="lm" class="bad" role="alert"></p><button class="sun" style="width:100%">Se connecter</button></form>
+<div id="app" hidden><div id="map"></div><section id="pan"><nav id="nav"><button data-t="cars">Voitures</button><button data-t="al">Alertes</button><button data-t="set">Réglages</button></nav><div id="body"></div></section></div>
+<script src="/vendor/leaflet.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CI=[[-8.665,6.511],[-8.382,6.801],[-8.369,6.968],[-8.335,7.016],[-8.352,7.127],[-8.436,7.302],[-8.472,7.483],[-8.526,7.529],[-8.533,7.575],[-8.423,7.662],[-8.252,7.613],[-8.172,7.738],[-8.175,7.901],[-8.125,7.978],[-8.112,8.055],[-8.066,8.079],[-8.072,8.113],[-8.202,8.145],[-8.308,8.218],[-8.286,8.383],[-8.299,8.469],[-8.212,8.54],[-7.967,8.547],[-7.892,8.493],[-7.863,8.521],[-7.803,8.523],[-7.739,8.435],[-7.742,8.599],[-7.828,8.698],[-7.982,8.738],[-8.016,8.797],[-7.977,9.019],[-7.86,9.097],[-7.977,9.168],[-7.98,9.229],[-7.936,9.355],[-8.012,9.334],[-8.093,9.353],[-8.198,9.492],[-8.212,9.579],[-8.177,9.823],[-8.225,9.933],[-8.165,10.071],[-8.068,10.125],[-8.015,10.205],[-7.946,10.208],[-7.865,10.247],[-7.816,10.362],[-7.687,10.482],[-7.572,10.468],[-7.532,10.505],[-7.469,10.501],[-7.429,10.467],[-7.407,10.395],[-7.333,10.375],[-7.321,10.297],[-7.093,10.255],[-7.038,10.215],[-7.045,10.267],[-6.987,10.388],[-6.782,10.423],[-6.715,10.397],[-6.747,10.493],[-6.737,10.62],[-6.698,10.695],[-6.629,10.708],[-6.568,10.644],[-6.481,10.607],[-6.483,10.676],[-6.457,10.726],[-6.244,10.775],[-6.204,10.748],[-6.196,10.691],[-6.155,10.639],[-6.184,10.543],[-6.136,10.488],[-6.134,10.356],[-6.171,10.275],[-6.159,10.261],[-6.036,10.24],[-6.015,10.303],[-5.959,10.332],[-5.901,10.42],[-5.817,10.462],[-5.572,10.503],[-5.472,10.453],[-5.385,10.348],[-5.216,10.37],[-5.088,10.332],[-5.014,10.177],[-4.918,10.062],[-4.905,9.941],[-4.767,9.881],[-4.728,9.802],[-4.671,9.754],[-4.496,9.793],[-4.457,9.759],[-4.457,9.702],[-4.353,9.673],[-4.32,9.766],[-4.231,9.803],[-4.176,9.861],[-4.073,9.855],[-3.929,9.935],[-3.828,9.947],[-3.766,9.985],[-3.656,9.999],[-3.602,9.969],[-3.385,9.963],[-3.275,9.928],[-3.207,9.965],[-3.162,9.937],[-3.152,9.884],[-3.078,9.837],[-3.056,9.771],[-2.99,9.772],[-2.951,9.74],[-2.868,9.57],[-2.779,9.453],[-2.703,9.537],[-2.665,9.532],[-2.631,9.495],[-2.623,9.369],[-2.643,9.321],[-2.614,9.293],[-2.612,9.246],[-2.71,9.118],[-2.711,9.084],[-2.625,9.05],[-2.571,8.936],[-2.458,8.198],[-2.484,8.154],[-2.56,8.114],[-2.551,8.045],[-2.574,8.006],[-2.668,7.965],[-2.746,7.887],[-2.755,7.832],[-2.893,7.565],[-2.94,7.271],[-2.926,7.199],[-3.0,7.049],[-3.073,7.01],[-3.18,6.827],[-3.193,6.787],[-3.161,6.709],[-3.21,6.612],[-3.137,6.287],[-3.093,6.237],[-3.039,6.011],[-2.974,5.866],[-2.975,5.759],[-2.922,5.736],[-2.92,5.673],[-2.875,5.687],[-2.789,5.665],[-2.738,5.611],[-2.68,5.371],[-2.703,5.312],[-2.745,5.292],[-2.707,5.176],[-2.76,5.105],[-2.85,5.1],[-2.894,5.129],[-2.938,5.075],[-2.987,5.066],[-3.066,5.098],[-3.083,5.057],[-3.123,5.041],[-3.836,5.148],[-3.973,5.187],[-4.613,5.131],[-4.887,5.079],[-5.52,5.048],[-5.952,4.946],[-6.426,4.747],[-6.558,4.716],[-6.608,4.678],[-6.84,4.631],[-7.032,4.496],[-7.207,4.45],[-7.416,4.306],[-7.555,4.305],[-7.629,4.38],[-7.623,4.722],[-7.655,4.806],[-7.656,4.89],[-7.616,4.953],[-7.621,5.092],[-7.542,5.148],[-7.525,5.276],[-7.461,5.335],[-7.5,5.417],[-7.454,5.588],[-7.499,5.756],[-7.594,5.802],[-7.654,5.862],[-7.734,5.854],[-7.822,5.923],[-7.849,6.018],[-7.91,6.07],[-7.898,6.181],[-7.947,6.223],[-8.038,6.252],[-8.176,6.224],[-8.358,6.301],[-8.44,6.299],[-8.472,6.338],[-8.467,6.392],[-8.532,6.39],[-8.58,6.44],[-8.66,6.464],[-8.665,6.511]],ABJ=[5.323,-4.02],H=36e5;
+let CFG,BOOK=[],SV,TR={},tab='cars',sel=null,map,mk={},line,ghost,first=true,trErr=false,timer;
+async function api(p,o={}){let r;try{r=await fetch('/api/'+p,{method:o.method||'GET',headers:{'x-siya':'1','content-type':'application/json'},body:o.body?JSON.stringify(o.body):undefined})}catch(e){throw new Error('Pas de connexion internet.')}
+ const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||'Erreur du serveur.');e.status=r.status;throw e}return d}
+const cars=()=>CFG.voitures.filter(v=>v.actif!==false||(SV.cfg.cars[v.id]||{}).gps),car=id=>CFG.voitures.find(v=>v.id===id);
+const conf=id=>SV.cfg.cars[id]||{gps:'',zone:'ci'};
+const col=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#9aa3b5';
+const today=()=>new Date().toISOString().slice(0,10);
+const day=s=>new Date(s+'T12:00:00Z').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+const when=t=>new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()-Date.parse(t))/6e4));return m<1?'à l’instant':m<60?`il y a ${m} min`:m<2880?`il y a ${Math.round(m/60)} h`:`il y a ${Math.round(m/1440)} jours`};
+const km=(a,b)=>L.latLng(a[0],a[1]).distanceTo([b[0],b[1]])/1000;
+const inCI=(y,x)=>{let r=false;for(let i=0,j=CI.length-1;i<CI.length;j=i++)if(CI[i][1]>y!=CI[j][1]>y&&x<(CI[j][0]-CI[i][0])*(y-CI[i][1])/(CI[j][1]-CI[i][1])+CI[i][0])r=!r;return r};
+const out=(id,y,x)=>conf(id).zone==='abj'?km([y,x],ABJ)>60:!inCI(y,x);
+function resa(id){const t=today(),l=BOOK.filter(b=>b.car===id),c=l.find(b=>b.statut==='encours');
+ if(c)return{b:c,t:`Chez ${c.nom}, retour ${c.fin<t?'attendu':'prévu'} le ${day(c.fin)}`,late:c.fin<t};
+ const k=l.find(b=>b.statut==='bloc'&&b.debut<=t&&t<=b.fin);if(k)return{t:'Indisponible'+(k.motif?' : '+k.motif:'')};
+ const n=l.filter(b=>['attente','confirmee'].includes(b.statut)&&b.fin>=t).sort((a,b)=>a.debut<b.debut?-1:1)[0];
+ return n?{t:`À l’agence, prochain départ le ${day(n.debut)}`}:{t:'À l’agence, libre'}}
+function etat(id){const p=SV.pos[id];if(!conf(id).gps)return['','Sans traceur'];if(!p||p.lat==null)return['','Pas de position'];
+ if(Date.now()-Date.parse(p.vu||p.t)>30*6e4)return['bad','Hors ligne'];if(p.v>SV.cfg.lim)return['bad','Trop rapide'];if(out(id,p.lat,p.lon))return['bad','Hors zone'];return p.v>3?['ok','Roule']:['','Arrêtée']}
+function alerts(){const a=[];for(const v of cars()){let q;for(const p of TR[v.id]||[]){const s={f:p[2]>SV.cfg.lim,o:out(v.id,p[0],p[1])};
+ if(s.f&&!(q&&q.f))a.push({t:p[3],v,p,m:`Roule à ${p[2]} km/h`});if(s.o&&!(q&&q.o))a.push({t:p[3],v,p,m:'Sort de la zone autorisée'});if(q&&q.o&&!s.o)a.push({t:p[3],v,p,m:'Revient dans la zone',ok:1});q=s}
+ const r=resa(v.id);if(r.late)a.push({t:Date.now(),v,m:'Retour en retard : '+r.b.nom})}return a.sort((x,y)=>y.t-x.t).slice(0,100)}
+const icon=(c,a,big)=>L.divIcon({className:'mk',iconSize:[44,44],iconAnchor:[22,22],html:`<svg width="44" height="44" viewBox="-22 -22 44 44"><g transform="rotate(${+a||0}) scale(${big?1.2:1})"><rect x="-8" y="-16" width="16" height="32" rx="6" fill="${col(c)}" stroke="#0c0c0f" stroke-width="2"/><rect x="-6" y="-8" width="12" height="5" rx="2" fill="#17252b"/><rect x="-5.5" y="8" width="11" height="4" rx="2" fill="#17252b"/></g></svg>`});
+function draw(){const pts=[];for(const v of CFG.voitures){const p=SV.pos[v.id];if(!p||p.lat==null){if(mk[v.id]){mk[v.id].remove();delete mk[v.id]}continue}
+ const ll=[p.lat,p.lon];pts.push(ll);if(!mk[v.id])mk[v.id]=L.marker(ll,{alt:v.nom,title:v.nom}).addTo(map).on('click',()=>pick(v.id)).bindTooltip(esc(v.nom),{permanent:true,direction:'bottom',offset:[0,16]});
+ mk[v.id].setLatLng(ll).setIcon(icon(v.couleur,p.cap,v.id===sel))}
+ if(first&&pts.length){map.fitBounds(pts,{padding:[50,50],maxZoom:14});first=false}
+ if(line){line.remove();line=null}if(sel&&(TR[sel]||[]).length>1)line=L.polyline(TR[sel].map(p=>[p[0],p[1]]),{color:'#c77f00',weight:5,opacity:.85}).addTo(map)}
+const clear=()=>{if(ghost){ghost.remove();ghost=null}};
+function pick(id){sel=id;tab='cars';clear();const p=SV.pos[id];if(p&&p.lat!=null)map.setView([p.lat,p.lon],Math.max(map.getZoom(),14));draw();render();loadTr(id)}
+async function loadTr(id){try{TR[id]=await api('admin/suivi/trajet?h=24&car='+encodeURIComponent(id));trErr=false}catch(e){if(e.status===401)return login();trErr=true}
+ draw();if((sel===id&&tab==='cars'&&!ghost)||tab==='al')render()}
+const loadAll=()=>cars().filter(v=>conf(v.id).gps).forEach(v=>loadTr(v.id));
+function info(){return !SV.relie?'<p class="note"><b>Aucun traceur relié pour le moment.</b> Les voitures et les réservations viennent déjà de votre site. Les positions apparaîtront quand Traccar sera branché.</p>':SV.erreur?`<p class="note bad">${esc(SV.erreur)}</p>`:''}
+function render(){document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));let h='';const v=sel&&car(sel);
+ if(tab==='cars'&&!v)h=info()+cars().map(v=>{const p=SV.pos[v.id],s=etat(v.id),r=resa(v.id);return `<button class="car" data-p="${esc(v.id)}"><i style="background:${col(v.couleur)}"></i><span><b>${esc(v.nom)}</b><small class="${r.late?'bad':''}">${esc(r.t)}</small></span><span>${p&&p.v>3&&s[1]!=='Hors ligne'?p.v+' km/h':''}<small class="${s[0]}">${s[1]}</small></span></button>`}).join('');
+ else if(tab==='cars'){const p=SV.pos[sel],s=etat(sel),r=resa(sel),t=TR[sel]||[],d=t.reduce((a,q,i)=>i?a+km(t[i-1],q):0,0);
+ h=`<h2>${esc(v.nom)}</h2><small>${esc(v.immat||'Immatriculation à renseigner')} · ${esc((+v.km||0).toLocaleString('fr-FR'))} km</small><p class="note ${r.late?'bad':''}">${esc(r.t)}${r.b&&r.b.tel?` · <a href="tel:${esc(r.b.tel.replace(/[^+\d]/g,''))}" style="color:inherit">${esc(r.b.tel)}</a>`:''}</p>`;
+ h+=p&&p.lat!=null?`<div class="nums"><div><b>${s[1]==='Hors ligne'?'?':p.v}</b><small>km/h</small></div><div><b>${Math.round(d)}</b><small>km en 24 h</small></div><div><b class="${s[0]}">${s[1]}</b><small>position ${ago(p.t)}</small></div></div>${t.length>1?`<label for="rp">Revoir le trajet des dernières 24 h</label><input type="range" id="rp" min="0" max="${t.length-1}" value="${t.length-1}"><small id="rt">En direct</small>`:trErr?'<p class="bad">Trajet indisponible pour le moment.</p>':''}<div class="row"><a class="btn sun" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${+p.lat},${+p.lon}">Y aller</a><button id="bk">Toutes les voitures</button></div>`
+ :`<p>${conf(sel).gps?'Le traceur n’a pas encore envoyé de position.':'Aucun traceur choisi pour cette voiture.'}</p><div class="row"><button id="bk">Toutes les voitures</button></div>`}
+ else if(tab==='al')h='<small>Dernières 24 heures</small>'+(alerts().map(a=>`<div class="al"><small>${when(a.t)}</small><div><b class="${a.ok?'':'bad'}">${esc(a.v.nom)}</b><br>${esc(a.m)}</div></div>`).join('')||'<p>Aucune alerte.</p>');
+ else h=info()+`<form id="sf"><label for="li">Vitesse maximale (km/h)</label><input id="li" type="number" min="40" max="160" value="${SV.cfg.lim}">`+cars().map(v=>{const c=conf(v.id),l=[...SV.appareils];if(c.gps&&!l.some(a=>a.uid===c.gps))l.push({uid:c.gps,nom:c.gps});return `<h2 style="margin-top:22px">${esc(v.nom)}</h2><label for="g-${esc(v.id)}">Traceur</label><select id="g-${esc(v.id)}" ${l.length?'':'disabled'}><option value="">Aucun</option>${l.map(a=>`<option value="${esc(a.uid)}" ${a.uid===c.gps?'selected':''}>${esc(a.nom)}</option>`).join('')}</select><label for="z-${esc(v.id)}">Zone autorisée</label><select id="z-${esc(v.id)}"><option value="ci">Toute la Côte d'Ivoire</option><option value="abj" ${c.zone==='abj'?'selected':''}>Abidjan, 60 km autour</option></select>`}).join('')+'<p id="sm" role="status"></p><button class="sun" style="width:100%">Enregistrer</button></form>';
+ $('body').innerHTML=h}
+$('nav').onclick=e=>{const t=e.target.dataset.t;if(!t)return;if(t==='cars'&&tab==='cars'){sel=null;draw()}clear();tab=t;render()};
+$('body').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)pick(b.dataset.p);if(b.id==='bk'){sel=null;clear();first=true;draw();render()}};
+$('body').oninput=e=>{if(e.target.id!=='rp')return;const t=TR[sel]||[],i=+e.target.value,p=t[i];clear();if(!p||i>=t.length-1){$('rt').textContent='En direct';return}
+ ghost=L.circleMarker([p[0],p[1]],{radius:10,color:'#0c0c0f',weight:3,fillColor:'#eeb021',fillOpacity:1}).addTo(map);map.panTo([p[0],p[1]]);$('rt').textContent=`${when(p[3])} · ${p[2]} km/h`};
+$('body').onsubmit=async e=>{e.preventDefault();const c={...SV.cfg.cars};for(const v of cars())c[v.id]={gps:$('g-'+v.id).value,zone:$('z-'+v.id).value};
+ try{SV.cfg=(await api('admin/suivi',{method:'PUT',body:{lim:+$('li').value,cars:c}})).cfg;TR={};await tick();loadAll();$('sm').textContent='Réglages enregistrés.';$('sm').className='ok'}catch(x){if(x.status===401)return login();$('sm').textContent=x.message;$('sm').className='bad'}};
+async function tick(){try{[SV,BOOK]=await Promise.all([api('admin/suivi'),api('admin/resa')])}catch(e){if(e.status===401)return login();SV.erreur=e.message}
+ draw();if(tab==='cars'&&!ghost){const y=$('body').scrollTop;render();$('body').scrollTop=y}}
+function login(m){clearInterval(timer);$('app').hidden=true;$('log').hidden=false;$('lm').textContent=m||''}
+async function start(){try{[CFG,SV,BOOK]=await Promise.all([api('admin/config'),api('admin/suivi'),api('admin/resa')])}catch(e){return login(e.status===401?'':e.message)}
+ $('log').hidden=true;$('app').hidden=false;
+ if(!map){map=L.map('map',{zoomControl:false}).setView([7.4,-5.5],6);L.control.zoom({position:'topright'}).addTo(map);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map)}
+ map.invalidateSize();draw();render();loadAll();clearInterval(timer);let n=0;timer=setInterval(()=>{if(document.hidden)return;tick();if(++n%20===0&&!ghost)loadAll()},15000)}
+$('log').onsubmit=async e=>{e.preventDefault();try{await api('login',{method:'POST',body:{password:$('pw').value}});$('pw').value='';start()}catch(x){$('lm').textContent=x.message}};
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('ins').hidden=false});addEventListener('appinstalled',()=>$('ins').hidden=true);
+$('ins').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('ins').hidden=true};
+start();
+}</script></body></html>

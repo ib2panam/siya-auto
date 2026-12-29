@@ -854,7 +854,7 @@ function renderAdmin(){
   if(!ADMIN) return;
   if(ATAB==='regl'&&WS&&$('#reglForm')) readRegl();
   const tabs=[['jour',"Aujourd'hui"],['resa','Réservations'],['plan','Planning'],['voit','Voitures'],['regl','Réglages']],p=pending();
-  let h=`<div class="toolbar" style="justify-content:space-between"><h2 style="margin:0">Espace gérant</h2><div class="toolbar" style="margin:0"><a class="btn line sm" href="#top">Voir le site</a><button class="btn line sm" type="button" data-a="logout">Se déconnecter</button><button class="btn blue sm" type="button" data-a="new">Nouvelle réservation</button></div></div>`;
+  let h=`<div class="toolbar" style="justify-content:space-between"><h2 style="margin:0">Espace gérant</h2><div class="toolbar" style="margin:0"><a class="btn sun sm" href="/suivi">Suivi GPS</a><a class="btn line sm" href="#top">Voir le site</a><button class="btn line sm" type="button" data-a="logout">Se déconnecter</button><button class="btn blue sm" type="button" data-a="new">Nouvelle réservation</button></div></div>`;
   if(LOADERR&&!dbReady) h+='<p class="notice err">Les réservations ne sont pas joignables pour le moment. Les chiffres peuvent être incomplets.</p>';
   else if(!dbReady) h+='<p class="notice">Chargement des réservations…</p>';
   h+=`<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" type="button" data-tab="${k}" aria-selected="${ATAB===k}">${l}${k==='resa'&&p?` (${p})`:''}</button>`).join('')}</div><div id="tabBody"></div>`;

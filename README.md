@@ -11,6 +11,7 @@ Il tourne sur **Cloudflare Pages** avec une base de données **Cloudflare D1**. 
 | Fichier | Rôle |
 |---|---|
 | `public/index.html` | Le site (pages client et espace gérant) |
+| `public/suivi.html` | Le suivi GPS des voitures (gérant seulement) |
 | `functions/api/[[route]].js` | Le serveur : catalogue, réservations, connexion du gérant |
 | `functions/index.js` | La page d'accueil, complétée à chaque visite avec les tarifs, les questions fréquentes et les données pour Google |
 | `functions/sitemap.xml.js` | Le plan du site pour Google, avec les photos des voitures |
@@ -30,6 +31,17 @@ Il tourne sur **Cloudflare Pages** avec une base de données **Cloudflare D1**. 
    - `SESSION_SECRET` : un long texte au hasard.
    Puis relancez un déploiement.
 6. **Votre adresse** : dans « Domaines personnalisés », ajoutez votre nom de domaine.
+
+## Suivi GPS des voitures
+
+Page `/suivi`, réservée au gérant : carte en direct, trajet des dernières 24 heures, alertes de vitesse et de zone, client en cours. Les voitures et les réservations viennent du site.
+
+1. Créez un compte sur un serveur Traccar et ajoutez-y chaque traceur avec son identifiant (IMEI).
+2. Dans Traccar, créez un jeton d'accès (paramètres du compte).
+3. Dans Cloudflare, ajoutez les secrets `TRACCAR_URL` et `TRACCAR_TOKEN`, puis relancez un déploiement.
+4. Dans `/suivi`, onglet Réglages, choisissez le traceur de chaque voiture.
+
+La page s'installe comme une application : bouton « Installer » sur Android, « Sur l'écran d'accueil » dans Safari sur iPhone.
 
 ## Utilisation au quotidien
 

@@ -2,6 +2,8 @@
 // Secrets à définir dans Cloudflare (Paramètres > Variables et secrets) :
 //   ADMIN_PASSWORD : mot de passe de l'espace gérant
 //   SESSION_SECRET : un long texte au hasard (sert à signer la connexion du gérant)
+//   TRACCAR_URL    : adresse du serveur de suivi GPS, par exemple https://demo.traccar.org (facultatif)
+//   TRACCAR_TOKEN  : jeton d'accès créé dans Traccar (facultatif, avec TRACCAR_URL)
 
 const ACTIVE = ['attente', 'confirmee', 'encours', 'bloc'];
 const STATUTS = ['attente', 'confirmee', 'encours', 'terminee', 'annulee', 'bloc'];
@@ -177,6 +179,65 @@ async function putConfig(request, env) {
   return json({ ok: true });
 }
 
+/* ---------- suivi GPS (gérant seulement) ---------- */
+// Réglages gardés à part de 'site' : ils ne sortent jamais par l'API publique.
+async function getSuivi(env) {
+  const row = await env.DB.prepare("SELECT v FROM config WHERE k='suivi'").first();
+  return row ? JSON.parse(row.v) : { lim: 110, cars: {} };
+}
+async function putSuivi(request, env) {
+  const b = await readJson(request, 20000);
+  if (!b || !b.cars || typeof b.cars !== 'object') return json({ error: 'Réglages invalides.' }, 400);
+  const ids = ((await getConfig(env)).voitures || []).map(v => v.id), out = { lim: Math.min(160, Math.max(40, Math.round(+b.lim) || 110)), cars: {} };
+  const seen = new Set();
+  for (const id of ids) {
+    const c = b.cars[id] || {}, gps = str(c.gps, 60);
+    if (gps && seen.has(gps)) return json({ error: 'Le même traceur est choisi pour deux voitures.' }, 400);
+    if (gps) seen.add(gps);
+    out.cars[id] = { gps, zone: c.zone === 'abj' ? 'abj' : 'ci' };
+  }
+  await env.DB.prepare("INSERT INTO config (k, v) VALUES ('suivi', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").bind(JSON.stringify(out)).run();
+  return json({ ok: true, cfg: out });
+}
+async function traccar(env, path) {
+  const r = await fetch(env.TRACCAR_URL.replace(/\/+$/, '') + '/api/' + path, {
+    headers: { authorization: 'Bearer ' + env.TRACCAR_TOKEN, accept: 'application/json' }, signal: AbortSignal.timeout(12000)
+  });
+  if (!r.ok) throw new Error('traccar ' + r.status);
+  return await r.json();
+}
+// Traccar donne la vitesse en nœuds.
+const kmh = v => Math.round((+v || 0) * 1.852);
+async function suivi(env) {
+  const cfg = await getSuivi(env), out = { cfg, relie: !!(env.TRACCAR_URL && env.TRACCAR_TOKEN), erreur: '', appareils: [], pos: {} };
+  if (!out.relie) return json(out);
+  try {
+    const [dev, pos] = await Promise.all([traccar(env, 'devices'), traccar(env, 'positions')]);
+    out.appareils = dev.map(d => ({ uid: d.uniqueId, nom: d.name }));
+    for (const [id, c] of Object.entries(cfg.cars)) {
+      const d = c.gps && dev.find(d => d.uniqueId === c.gps);
+      if (!d) continue;
+      const p = pos.find(p => p.deviceId === d.id);
+      out.pos[id] = { vu: d.lastUpdate || null, ...(p ? { lat: p.latitude, lon: p.longitude, v: kmh(p.speed), cap: p.course || 0, t: p.fixTime } : {}) };
+    }
+  } catch (e) {
+    out.erreur = /40[13]/.test(e.message) ? 'Traccar refuse la connexion : vérifiez le jeton TRACCAR_TOKEN.' : 'Traccar ne répond pas pour le moment.';
+  }
+  return json(out);
+}
+async function trajet(url, env) {
+  const cfg = await getSuivi(env), c = cfg.cars[url.searchParams.get('car')];
+  if (!c || !c.gps || !env.TRACCAR_URL || !env.TRACCAR_TOKEN) return json([]);
+  const h = Math.min(72, Math.max(1, +url.searchParams.get('h') || 24));
+  try {
+    const d = (await traccar(env, 'devices?uniqueId=' + encodeURIComponent(c.gps)))[0];
+    if (!d) return json([]);
+    const to = new Date(), from = new Date(to - h * 36e5);
+    const l = await traccar(env, `positions?deviceId=${d.id}&from=${from.toISOString()}&to=${to.toISOString()}`);
+    return json(l.filter(p => p.valid !== false).map(p => [+p.latitude.toFixed(5), +p.longitude.toFixed(5), kmh(p.speed), Date.parse(p.fixTime)]).sort((a, b) => a[3] - b[3]));
+  } catch (e) { return json({ error: 'Trajet indisponible pour le moment.' }, 502); }
+}
+
 export async function onRequest({ request, env }) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/^\/api\/?/, '').replace(/\/$/, '');
@@ -203,6 +264,9 @@ export async function onRequest({ request, env }) {
       const r = /^admin\/resa\/([A-Za-z0-9_-]{1,40})$/.exec(path);
       if (r && m === 'PUT') return await putResa(request, env, r[1]);
       if (r && m === 'DELETE') { await env.DB.prepare('DELETE FROM resa WHERE id = ?').bind(r[1]).run(); return json({ ok: true }); }
+      if (path === 'admin/suivi' && m === 'GET') return await suivi(env);
+      if (path === 'admin/suivi' && m === 'PUT') return await putSuivi(request, env);
+      if (path === 'admin/suivi/trajet' && m === 'GET') return await trajet(url, env);
       if (path === 'admin/config' && m === 'GET') return json(await getConfig(env));
       if (path === 'admin/config' && m === 'PUT') return await putConfig(request, env);
     }
