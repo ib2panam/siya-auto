@@ -13,7 +13,7 @@ const AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const enc = new TextEncoder();
 
 // Réglages de départ : utilisés seulement si la base est vide (premier lancement).
-const SEED = {"agence":{"nom":"Siya Auto","tel":"","whatsapp":"+225 07 58 82 85 25","adresse":"Treichville, près du Palais des Sports, Abidjan","email":"","horaires":"Tous les jours, de 8 h à 19 h","devise":"FCFA","tva":0,"paiement":"Paiement à l'agence (espèces ou Mobile Money) à la remise des clés. La caution est rendue au retour de la voiture."},"options":[{"id":"chauffeur","nom":"Chauffeur","prix":15000,"par":"jour"},{"id":"hors","nom":"Sortie hors de la ville","prix":10000,"par":"jour"},{"id":"livraison","nom":"Livraison et récupération dans Abidjan","prix":5000,"par":"forfait"},{"id":"siege","nom":"Siège enfant","prix":2000,"par":"jour"}],"remises":[{"min":3,"pct":5},{"min":7,"pct":15},{"min":30,"pct":25}],"conditions":["Permis de conduire valide et pièce d'identité exigés à la remise des clés.","Caution remboursable au retour, selon l'état de la voiture.","Carburant à la charge du client : la voiture est rendue avec le même niveau qu'au départ.","Location comptée par jour, du premier au dernier jour inclus.","Toute prolongation doit être demandée à l'agence avant la date de retour.","Hors d'Abidjan avec chauffeur, le repas et l'hébergement du chauffeur sont à la charge du client."],"voitures":[{"id":"v1","nom":"Hyundai Santa Fe 2025","type":"suv","places":7,"boite":"","carbu":"","clim":true,"prix":80000,"caution":250000,"couleur":"#e6e9ef","immat":"","km":0,"actif":true},{"id":"v5","nom":"Hyundai Santa Fe 2024","type":"suv","places":5,"boite":"","carbu":"","clim":true,"prix":70000,"caution":250000,"couleur":"#4a5a72","immat":"","km":0,"actif":true},{"id":"v2","nom":"Hyundai Palisade 2021","type":"suv","places":7,"boite":"","carbu":"","clim":true,"prix":75000,"caution":250000,"couleur":"#3b4049","immat":"","km":0,"actif":true},{"id":"v3","nom":"Hyundai Kona 2025","type":"suv","places":5,"boite":"","carbu":"","clim":true,"prix":50000,"caution":150000,"couleur":"#c9ced8","immat":"","km":0,"actif":true},{"id":"v4","nom":"Kia Sportage 2025","type":"suv","places":5,"boite":"","carbu":"","clim":true,"prix":60000,"caution":150000,"couleur":"#aeb5c0","immat":"","km":0,"actif":true}]};
+const SEED = {"agence":{"nom":"Siya Auto","tel":"","whatsapp":"+225 07 58 82 85 25","adresse":"Treichville, près du Palais des Sports, Abidjan","email":"","horaires":"Tous les jours, de 8 h à 19 h","devise":"FCFA","tva":0,"paiement":"Paiement à l'agence (espèces ou Mobile Money) à la remise des clés. La caution est rendue au retour de la voiture."},"options":[{"id":"chauffeur","nom":"Chauffeur","prix":15000,"par":"jour"},{"id":"hors","nom":"Sortie hors de la ville","prix":10000,"par":"jour"},{"id":"livraison","nom":"Livraison et récupération dans Abidjan","prix":5000,"par":"forfait"},{"id":"siege","nom":"Siège enfant","prix":2000,"par":"jour"}],"remises":[{"min":3,"pct":5},{"min":7,"pct":15},{"min":30,"pct":25}],"conditions":["Permis de conduire valide et pièce d'identité exigés à la remise des clés.","Caution remboursable au retour, selon l'état de la voiture.","Carburant à la charge du client : la voiture est rendue avec le même niveau qu'au départ.","Location comptée par jour, du premier au dernier jour inclus.","Toute prolongation doit être demandée à l'agence avant la date de retour.","Hors d'Abidjan avec chauffeur, le repas et l'hébergement du chauffeur sont à la charge du client."],"voitures":[{"id":"v1","nom":"Hyundai Santa Fe","type":"suv","places":7,"boite":"","carbu":"","clim":true,"prix":80000,"caution":250000,"couleur":"#e6e9ef","immat":"","km":0,"actif":true},{"id":"v5","nom":"Hyundai Santa Fe","type":"suv","places":5,"boite":"","carbu":"","clim":true,"prix":70000,"caution":250000,"couleur":"#4a5a72","immat":"","km":0,"actif":true},{"id":"v2","nom":"Hyundai Palisade","type":"suv","places":7,"boite":"","carbu":"","clim":true,"prix":75000,"caution":250000,"couleur":"#3b4049","immat":"","km":0,"actif":true},{"id":"v3","nom":"Hyundai Kona","type":"suv","places":5,"boite":"","carbu":"","clim":true,"prix":50000,"caution":150000,"couleur":"#c9ced8","immat":"","km":0,"actif":true},{"id":"v4","nom":"Kia Sportage","type":"suv","places":5,"boite":"","carbu":"","clim":true,"prix":60000,"caution":150000,"couleur":"#aeb5c0","immat":"","km":0,"actif":true}]};
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
@@ -47,6 +47,27 @@ async function ensureDb(env) {
     // complète l'adresse seulement si elle est vide : ce que le gérant saisit n'est jamais remplacé
     env.DB.prepare("UPDATE config SET v = json_set(v, '$.agence.adresse', ?) WHERE k = 'site' AND COALESCE(json_extract(v, '$.agence.adresse'), '') = ''").bind(SEED.agence.adresse)
   ]);
+  // Une seule fois : les noms des voitures sans l'année (« Hyundai Santa Fe 2025 » devient « Hyundai Santa Fe »),
+  // demandé par l'agence en décembre 2026. Un repère dans la table config empêche de le refaire :
+  // une année ajoutée plus tard par le gérant reste en place.
+  const MIG = 'migration:noms-sans-annee';
+  if (!(await env.DB.prepare('SELECT 1 FROM config WHERE k = ?').bind(MIG).first())) {
+    const row = await env.DB.prepare("SELECT v FROM config WHERE k = 'site'").first();
+    let ok = true;
+    if (row) {
+      const cfg = JSON.parse(row.v);
+      let changed = false;
+      for (const v of cfg.voitures || []) {
+        const n = String(v.nom || '').replace(/\s+(?:19|20)\d{2}$/, '').trim();
+        if (n && n !== v.nom) { v.nom = n; changed = true; }
+      }
+      if (changed) {
+        const r = await env.DB.prepare("UPDATE config SET v = ? WHERE k = 'site' AND v = ?").bind(JSON.stringify(cfg), row.v).run();
+        ok = !!(r.meta && r.meta.changes);
+      }
+    }
+    if (ok) await env.DB.prepare('INSERT OR IGNORE INTO config (k, v) VALUES (?, ?)').bind(MIG, new Date().toISOString()).run();
+  }
   dbReady = true;
 }
 async function getConfig(env) {
